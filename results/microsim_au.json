@@ -1,0 +1,240 @@
+{
+ "targets": {
+  "share": {
+   "18-24": 0.30822,
+   "25-34": 0.27498,
+   "35-44": 0.2596,
+   "45-54": 0.23685,
+   "55-64": 0.20826,
+   "65+": 0.18912
+  },
+  "reports_pc": {
+   "18-24": 502.95657,
+   "25-34": 729.11446,
+   "35-44": 856.44905,
+   "45-54": 954.28523,
+   "55-64": 1097.76276,
+   "65+": 1108.07718
+  },
+  "sev_rel": {
+   "18-24": 0.51507,
+   "25-34": 0.65992,
+   "35-44": 0.87668,
+   "45-54": 1.09403,
+   "55-64": 1.28257,
+   "65+": 1.26737
+  },
+  "m": {
+   "18-24": 0.15073,
+   "25-34": 0.12932,
+   "35-44": 0.11996,
+   "45-54": 0.1067,
+   "55-64": 0.09095,
+   "65+": 0.08094
+  },
+  "expo_rel": {
+   "18-24": 0.52954,
+   "25-34": 0.79823,
+   "35-44": 0.95425,
+   "45-54": 1.09064,
+   "55-64": 1.29421,
+   "65+": 1.33313
+  }
+ },
+ "assumptions": {
+  "incidence": [
+   0.04,
+   0.0065,
+   0.1,
+   "annual scam-loss events per adult (Thailand); range from police cases per adult (2025) to GASA share who lost money"
+  ],
+  "mean_loss": [
+   66239.0,
+   30000.0,
+   100000.0,
+   "mean loss per event, THB; central = police damage / cases, 2025"
+  ],
+  "q": [
+   0.35,
+   0.2,
+   0.5,
+   "P(loss | complied with a scam approach)"
+  ],
+  "r": [
+   8.0,
+   4.0,
+   16.0,
+   "reporting ratio, victims vs non-victim encounters"
+  ],
+  "legit_ref": [
+   0.9,
+   0.8,
+   0.95,
+   "P(act | legit) in reference age group 35-44"
+  ],
+  "B": [
+   100.0,
+   30.0,
+   300.0,
+   "value of acting on a legitimate message, THB"
+  ],
+  "nu": [
+   3.0,
+   1.0,
+   6.0,
+   "legitimate actionable messages per week"
+  ],
+  "sigma_d": [
+   0.25,
+   0.1,
+   0.4,
+   "within-age dispersion of log d"
+  ],
+  "sigma_c": [
+   0.35,
+   0.15,
+   0.6,
+   "within-age dispersion of c"
+  ],
+  "frailty_k": [
+   1.5,
+   0.75,
+   3.0,
+   "gamma shape of exposure frailty"
+  ],
+  "dc_V": [
+   0.3,
+   0.1,
+   0.5,
+   "criterion shift from a vigilance warning"
+  ],
+  "dd_T": [
+   0.4,
+   0.15,
+   0.7,
+   "discernment gain from training"
+  ],
+  "jit": [
+   0.3,
+   0.1,
+   0.5,
+   "reduction in completion from transfer-time friction"
+  ],
+  "jit_cost": [
+   2.0,
+   0.5,
+   5.0,
+   "friction cost per legitimate transfer, THB"
+  ],
+  "boost": [
+   0.3,
+   0.0,
+   1.0,
+   "extra scam approaches per week right after an event"
+  ],
+  "boost_decay": [
+   0.15,
+   0.05,
+   0.4,
+   "weekly decay rate of the boost"
+  ],
+  "learn_d": [
+   0.2,
+   0.0,
+   0.5,
+   "post-victimisation gain in d"
+  ],
+  "learn_c": [
+   0.2,
+   0.0,
+   0.5,
+   "post-victimisation shift in c"
+  ],
+  "cost_V": [
+   5.0,
+   1.0,
+   20.0,
+   "cost per vigilance warning delivered, THB"
+  ],
+  "cost_T": [
+   60.0,
+   20.0,
+   150.0,
+   "cost per training delivered, THB"
+  ],
+  "cost_R": [
+   300.0,
+   100.0,
+   800.0,
+   "cost per rapid post-victim contact, THB"
+  ]
+ },
+ "scenarios": {
+  "S1": {
+   "thetas": {
+    "18-24": 0.03803119873901625,
+    "25-34": -0.07646561540155855,
+    "35-44": -0.13190522655804748,
+    "45-54": -0.21541670518613149,
+    "55-64": -0.3277181629849355,
+    "65+": -0.41418144635282206
+   },
+   "lam0": 0.020229395322060365,
+   "anchors": [
+    2.4567177951268246,
+    -0.053192667981188047
+   ],
+   "share_V_negative": 0.8084866666666667,
+   "share_overvigilant": 0.7563733333333333,
+   "rho_risk_gainV": 0.5608471707027115,
+   "rho_risk_gainT": 0.5779658891428501,
+   "mean_loss_pc": 1200.0000000000002,
+   "calib_max_abs_err_share": 0.026718455169936595,
+   "calib_max_abs_err_rep": 0.03126006483695809
+  },
+  "S2": {
+   "thetas": {
+    "18-24": 0.035348740063624144,
+    "25-34": -0.07043991075560613,
+    "35-44": -0.12095905624618192,
+    "45-54": -0.19596474450024778,
+    "55-64": -0.295458514277332,
+    "65+": -0.36947694228029904
+   },
+   "lam0": 0.02023193104535818,
+   "anchors": [
+    2.4567177951268246,
+    -0.053192667981188047
+   ],
+   "share_V_negative": 0.8789466666666667,
+   "share_overvigilant": 0.84602,
+   "rho_risk_gainV": 0.5551516576199979,
+   "rho_risk_gainT": 0.557445879084299,
+   "mean_loss_pc": 1200.0,
+   "calib_max_abs_err_share": 0.016477464359329896,
+   "calib_max_abs_err_rep": 0.03673781748311833
+  },
+  "S3": {
+   "thetas": {
+    "18-24": 0.03665060958218644,
+    "25-34": -0.07328800137095529,
+    "35-44": -0.12607034704155923,
+    "45-54": -0.20488413818108778,
+    "55-64": -0.3099186245113564,
+    "65+": -0.3891838106045605
+   },
+   "lam0": 0.020230755621899542,
+   "anchors": [
+    2.4567177951268246,
+    -0.053192667981188047
+   ],
+   "share_V_negative": 0.8507533333333334,
+   "share_overvigilant": 0.8094866666666667,
+   "rho_risk_gainV": 0.5590532234634247,
+   "rho_risk_gainT": 0.5655963709801919,
+   "mean_loss_pc": 1200.0,
+   "calib_max_abs_err_share": 0.014712038653358267,
+   "calib_max_abs_err_rep": 0.03595668458574641
+  }
+ }
+}

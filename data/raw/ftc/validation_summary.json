@@ -1,0 +1,136 @@
+{
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "processed_files": [
+    "age_impact.csv",
+    "annual_summary.csv",
+    "contact_methods.csv",
+    "fraud_categories.csv",
+    "loss_bands.csv",
+    "payment_methods.csv",
+    "state_impact.csv",
+    "state_rankings.csv"
+  ],
+  "stable_top_fraud_categories_2020_2024": [
+    "Business and Job Opportunities",
+    "Health Care",
+    "Imposter Scams",
+    "Internet Services",
+    "Investment Related",
+    "Online Shopping and Negative Reviews",
+    "Prizes, Sweepstakes and Lotteries",
+    "Telephone and Mobile Services",
+    "Travel, Vacations and Timeshare Plans"
+  ],
+  "comparable_payment_methods_2020_2024": [
+    "Bank Transfer or Payment",
+    "Cash",
+    "Check",
+    "Credit Cards",
+    "Cryptocurrency",
+    "Debit Card",
+    "Gift Card or Reload Card",
+    "Money Order",
+    "Payment App or Service",
+    "Wire Transfer"
+  ],
+  "contact_methods": [
+    "Email",
+    "Mail",
+    "Online Ad or Pop-up",
+    "Other",
+    "Phone call",
+    "Social Media",
+    "Text",
+    "Website or Apps"
+  ],
+  "age_groups": [
+    "19 and Under",
+    "20 - 29",
+    "30 - 39",
+    "40 - 49",
+    "50 - 59",
+    "60 - 69",
+    "70 - 79",
+    "80 and Over"
+  ],
+  "validation_by_year": {
+    "2020": {
+      "archive": "databook_2020.zip",
+      "csv_file_count": 130,
+      "fraud_reports": 2184531,
+      "reports_with_loss": 742589,
+      "total_reported_loss_usd": 3305412862,
+      "top_fraud_category_rows": 10,
+      "payment_method_rows": 11,
+      "contact_method_rows": 8,
+      "age_rows": 8,
+      "state_impact_rows": 52,
+      "state_ranking_rows": 52
+    },
+    "2021": {
+      "archive": "Consumer Sentinel Network Data Book 2021 Zip Archive.zip",
+      "csv_file_count": 130,
+      "fraud_reports": 2789161,
+      "reports_with_loss": 692376,
+      "total_reported_loss_usd": 5893260382,
+      "top_fraud_category_rows": 10,
+      "payment_method_rows": 10,
+      "contact_method_rows": 8,
+      "age_rows": 8,
+      "state_impact_rows": 52,
+      "state_ranking_rows": 52
+    },
+    "2022": {
+      "archive": "CSN-databook-2022-CSVs.zip",
+      "csv_file_count": 130,
+      "fraud_reports": 2369527,
+      "reports_with_loss": 609481,
+      "total_reported_loss_usd": 8767366822,
+      "top_fraud_category_rows": 10,
+      "payment_method_rows": 10,
+      "contact_method_rows": 8,
+      "age_rows": 8,
+      "state_impact_rows": 52,
+      "state_ranking_rows": 52
+    },
+    "2023": {
+      "archive": "CSN-Data Book-2023.zip",
+      "csv_file_count": 130,
+      "fraud_reports": 2566261,
+      "reports_with_loss": 690984,
+      "total_reported_loss_usd": 10021305005,
+      "top_fraud_category_rows": 10,
+      "payment_method_rows": 10,
+      "contact_method_rows": 8,
+      "age_rows": 8,
+      "state_impact_rows": 52,
+      "state_ranking_rows": 52
+    },
+    "2024": {
+      "archive": "csn-data-book-2024-csv.zip",
+      "csv_file_count": 130,
+      "fraud_reports": 2600678,
+      "reports_with_loss": 987520,
+      "total_reported_loss_usd": 12537194708,
+      "top_fraud_category_rows": 10,
+      "payment_method_rows": 10,
+      "contact_method_rows": 8,
+      "age_rows": 8,
+      "state_impact_rows": 52,
+      "state_ranking_rows": 52
+    }
+  },
+  "notes": [
+    "FTC files are aggregated tables at different grains and are not joined into one row-level master table.",
+    "Category loss metrics are available for the annual top 10 fraud categories in the Report Type table.",
+    "No official category-by-payment-method cross-tab is present in the supplied annual archives; question 9 uses payment-method change over time.",
+    "Approximate fraud-only state rates use population inferred from the FTC fraud-and-other report rate and may contain small rounding error.",
+    "State files include the 50 states, District of Columbia, and Puerto Rico."
+  ]
+}

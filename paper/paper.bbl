@@ -1,0 +1,312 @@
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anderson(2019)]{anderson2019ftc}
+Keith~B. Anderson.
+\newblock Mass-market consumer fraud in the {U}nited {S}tates: A 2017 update.
+\newblock Staff report, Federal Trade Commission, 2019.
+
+\bibitem[Athey and Wager(2021)]{athey2021policy}
+Susan Athey and Stefan Wager.
+\newblock Policy learning with observational data.
+\newblock \emph{Econometrica}, 89\penalty0 (1):\penalty0 133--161, 2021.
+
+\bibitem[Athey et~al.(2019)Athey, Tibshirani, and Wager]{athey2019grf}
+Susan Athey, Julie Tibshirani, and Stefan Wager.
+\newblock Generalized random forests.
+\newblock \emph{The Annals of Statistics}, 47\penalty0 (2):\penalty0
+  1148--1178, 2019.
+
+\bibitem[{Australian Competition and Consumer
+  Commission}(2025)]{accc_scamwatch}
+{Australian Competition and Consumer Commission}.
+\newblock Scamwatch scam statistics: report-level data, january 2020 -- may
+  2025, 2025.
+\newblock Copy used: github.com/naychithanshwe/ScamWatchDataAnalysisProject.
+
+\bibitem[{Bank of Thailand}(2023)]{bot2023}
+{Bank of Thailand}.
+\newblock Measures to address financial-fraud threats (press release, 9 march
+  2023) and finsafeguard measures page, 2023.
+\newblock Accessed 16 November 2026.
+
+\bibitem[Burke et~al.(2022)Burke, Kieffer, Mottola, and Perez-Arce]{burke2022}
+Jeremy Burke, Christine Kieffer, Gary Mottola, and Francisco Perez-Arce.
+\newblock Can educational interventions reduce susceptibility to financial
+  fraud?
+\newblock \emph{Journal of Economic Behavior \& Organization}, 198:\penalty0
+  250--266, 2022.
+
+\bibitem[Burnes et~al.(2017)Burnes, Henderson, Sheppard, Zhao, Pillemer, and
+  Lachs]{burnes2017}
+David Burnes, Charles~R. Henderson, Christine Sheppard, Rebecca Zhao, Karl
+  Pillemer, and Mark~S. Lachs.
+\newblock Prevalence of financial fraud and scams among older adults in the
+  {U}nited {S}tates: A systematic review and meta-analysis.
+\newblock \emph{American Journal of Public Health}, 107\penalty0 (8):\penalty0
+  e13--e21, 2017.
+
+\bibitem[Chairassamee et~al.(2026)Chairassamee, Chancharoenchai, and
+  Tangtatswas]{pier245}
+Nattanicha Chairassamee, Kanokwan Chancharoenchai, and Pattrapa Tangtatswas.
+\newblock Victim and online financial scams: Understanding heterogeneity in
+  susceptibility to online financial scams.
+\newblock PIER Discussion Paper 245, Puey Ungphakorn Institute for Economic
+  Research, 2026.
+\newblock \url{https://www.pier.or.th/files/dp/pier_dp_245.pdf}.
+
+\bibitem[Chernozhukov et~al.(2018)Chernozhukov, Demirer, Duflo, and
+  Fern{\'a}ndez-Val]{chernozhukov2018generic}
+Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iv{\'a}n
+  Fern{\'a}ndez-Val.
+\newblock Generic machine learning inference on heterogeneous treatment effects
+  in randomized experiments.
+\newblock Working Paper 24678, National Bureau of Economic Research, 2018.
+
+\bibitem[Cross(2015)]{cross2015}
+Cassandra Cross.
+\newblock No laughing matter: Blaming the victim of online fraud.
+\newblock \emph{International Review of Victimology}, 21\penalty0 (2):\penalty0
+  187--204, 2015.
+
+\bibitem[Cross et~al.(2016)Cross, Richards, and Smith]{cross2016}
+Cassandra Cross, Kelly Richards, and Russell~G. Smith.
+\newblock The reporting experiences and support needs of victims of online
+  fraud.
+\newblock Trends \& Issues in Crime and Criminal Justice 518, Australian
+  Institute of Criminology, 2016.
+
+\bibitem[{Daily News; Thaipost (quoting AOC 1441 officials)}(2025)]{aoc1441}
+{Daily News; Thaipost (quoting AOC 1441 officials)}.
+\newblock Anti online scam operation center 1441: calls and accounts suspended,
+  november 2023 -- august 2025, 2025.
+\newblock Secondary sources; accessed 16 November 2026.
+
+\bibitem[DeLiema et~al.(2020)DeLiema, Deevy, Lusardi, and
+  Mitchell]{deliema2020}
+Marguerite DeLiema, Martha Deevy, Annamaria Lusardi, and Olivia~S. Mitchell.
+\newblock Financial fraud among older {A}mericans: Evidence and implications.
+\newblock \emph{The Journals of Gerontology: Series B}, 75\penalty0
+  (4):\penalty0 861--868, 2020.
+
+\bibitem[Eastlake and Panitz(1999)]{rfc2606}
+Donald Eastlake and Aliza Panitz.
+\newblock Reserved top level {DNS} names.
+\newblock RFC 2606, Internet Engineering Task Force, 1999.
+
+\bibitem[Farrell and Pease(1993)]{farrell1993}
+Graham Farrell and Ken Pease.
+\newblock Once bitten, twice bitten: Repeat victimisation and its implications
+  for crime prevention.
+\newblock Crime Prevention Unit Paper~46, Home Office, 1993.
+
+\bibitem[{Federal Trade Commission}(2021--2025)]{ftc_databook}
+{Federal Trade Commission}.
+\newblock Consumer sentinel network data book (annual editions 2020--2024),
+  2021--2025.
+\newblock Washington, DC.
+
+\bibitem[{Global Anti-Scam Alliance}(2026)]{gasa2026}
+{Global Anti-Scam Alliance}.
+\newblock State of scams in {T}hailand 2026 (summary page), 2026.
+\newblock Survey of 1{,}290 adults; full report and methodology not consulted;
+  accessed 16 November 2026.
+
+\bibitem[Green and Swets(1966)]{green1966}
+David~M. Green and John~A. Swets.
+\newblock \emph{Signal Detection Theory and Psychophysics}.
+\newblock Wiley, New York, 1966.
+
+\bibitem[Guay et~al.(2023)Guay, Berinsky, Pennycook, and Rand]{guay2023}
+Brian Guay, Adam~J. Berinsky, Gordon Pennycook, and David Rand.
+\newblock How to think about whether misinformation interventions work.
+\newblock \emph{Nature Human Behaviour}, 7:\penalty0 1231--1233, 2023.
+
+\bibitem[Hautus(1995)]{hautus1995}
+Michael~J. Hautus.
+\newblock Corrections for extreme proportions and their biasing effects on
+  estimated values of $d'$.
+\newblock \emph{Behavior Research Methods, Instruments, \& Computers},
+  27\penalty0 (1):\penalty0 46--51, 1995.
+
+\bibitem[Heckman(1981)]{heckman1981}
+James~J. Heckman.
+\newblock Heterogeneity and state dependence.
+\newblock In Sherwin Rosen, editor, \emph{Studies in Labor Markets}, pages
+  91--140. University of Chicago Press, 1981.
+
+\bibitem[Johnson(2008)]{johnson2008}
+Shane~D. Johnson.
+\newblock Repeat burglary victimisation: A tale of two theories.
+\newblock \emph{Journal of Experimental Criminology}, 4:\penalty0 215--240,
+  2008.
+
+\bibitem[Kitagawa and Tetenov(2018)]{kitagawa2018}
+Toru Kitagawa and Aleksey Tetenov.
+\newblock Who should be treated? {E}mpirical welfare maximization methods for
+  treatment choice.
+\newblock \emph{Econometrica}, 86\penalty0 (2):\penalty0 591--616, 2018.
+
+\bibitem[Kumaraguru et~al.(2010)Kumaraguru, Sheng, Acquisti, Cranor, and
+  Hong]{kumaraguru2010}
+Ponnurangam Kumaraguru, Steve Sheng, Alessandro Acquisti, Lorrie~Faith Cranor,
+  and Jason Hong.
+\newblock Teaching {J}ohnny not to fall for phish.
+\newblock \emph{ACM Transactions on Internet Technology}, 10\penalty0 (2),
+  2010.
+
+\bibitem[Lain et~al.(2022)Lain, Kostiainen, and {\v{C}}apkun]{lain2022}
+Daniele Lain, Kari Kostiainen, and Srdjan {\v{C}}apkun.
+\newblock Phishing in organizations: Findings from a large-scale and long-term
+  study.
+\newblock In \emph{IEEE Symposium on Security and Privacy}, pages 842--859,
+  2022.
+
+\bibitem[{LawPlus Ltd}(2025)]{lawplus2025}
+{LawPlus Ltd}.
+\newblock Emergency decree on technology crimes (no.~2) {B.E.}~2568: key
+  changes, 2025.
+\newblock Secondary source; accessed 16 November 2026.
+
+\bibitem[Lea et~al.(2009)Lea, Fischer, and Evans]{lea2009}
+Stephen E.~G. Lea, Peter Fischer, and Kelly~M. Evans.
+\newblock The psychology of scams: Provoking and committing errors of
+  judgement.
+\newblock Technical Report OFT1070, Office of Fair Trading, London, 2009.
+
+\bibitem[Lee(2009)]{lee2009}
+David~S. Lee.
+\newblock Training, wages, and sample selection: Estimating sharp bounds on
+  treatment effects.
+\newblock \emph{Review of Economic Studies}, 76\penalty0 (3):\penalty0
+  1071--1102, 2009.
+
+\bibitem[Macmillan and Creelman(2005)]{macmillan2005}
+Neil~A. Macmillan and C.~Douglas Creelman.
+\newblock \emph{Detection Theory: A User's Guide}.
+\newblock Lawrence Erlbaum, Mahwah, NJ, 2nd edition, 2005.
+
+\bibitem[Modic and Lea(2013)]{modic2013}
+David Modic and Stephen E.~G. Lea.
+\newblock Scam compliance and the psychology of persuasion.
+\newblock SSRN working paper 2364464, 2013.
+
+\bibitem[Modirrousta-Galian and Higham(2023)]{modirrousta2023}
+Ariana Modirrousta-Galian and Philip~A. Higham.
+\newblock Gamified inoculation interventions do not improve discrimination
+  between true and fake news: Reanalyzing existing research with receiver
+  operating characteristic analysis.
+\newblock \emph{Journal of Experimental Psychology: General}, 152\penalty0
+  (9):\penalty0 2411--2437, 2023.
+
+\bibitem[Muralidharan et~al.(2019)Muralidharan, Romero, and
+  W{\"u}thrich]{muralidharan2019}
+Karthik Muralidharan, Mauricio Romero, and Kaspar W{\"u}thrich.
+\newblock Factorial designs, model selection, and (incorrect) inference in
+  randomized experiments.
+\newblock Working Paper 26562, National Bureau of Economic Research, 2019.
+
+\bibitem[{National Statistical Office of Thailand}(2024)]{nso2024}
+{National Statistical Office of Thailand}.
+\newblock Survey on the use of information and communication technology in
+  households, 2024 (quarter 3), 2024.
+\newblock Bangkok.
+
+\bibitem[Norris et~al.(2019)Norris, Brookes, and Dowell]{norris2019}
+Gareth Norris, Alexandra Brookes, and David Dowell.
+\newblock The psychology of internet fraud victimisation: A systematic review.
+\newblock \emph{Journal of Police and Criminal Psychology}, 34:\penalty0
+  231--245, 2019.
+
+\bibitem[{Office of the Council of State (unofficial translation, Ministry of
+  Digital Economy and Society)}(2023)]{decree2566}
+{Office of the Council of State (unofficial translation, Ministry of Digital
+  Economy and Society)}.
+\newblock Emergency decree on measures for the prevention and suppression of
+  technological crimes, {B.E.}~2566 (2023), 2023.
+
+\bibitem[Pease(1998)]{pease1998}
+Ken Pease.
+\newblock Repeat victimisation: Taking stock.
+\newblock Crime Detection and Prevention Series Paper~90, Home Office, 1998.
+
+\bibitem[{PPTV (quoting the Royal Thai Police)}(2026)]{police2025}
+{PPTV (quoting the Royal Thai Police)}.
+\newblock Online-fraud complaints and damage in 2025 (b.e. 2568), 2026.
+\newblock Secondary source; accessed 16 November 2026; see
+  \texttt{data/raw/thai\_sources/sources.csv}.
+
+\bibitem[Romano and Wolf(2005)]{romano2005}
+Joseph~P. Romano and Michael Wolf.
+\newblock Stepwise multiple testing as formalized data snooping.
+\newblock \emph{Econometrica}, 73\penalty0 (4):\penalty0 1237--1282, 2005.
+
+\bibitem[Saltelli et~al.(2010)Saltelli, Annoni, Azzini, Campolongo, Ratto, and
+  Tarantola]{saltelli2010}
+Andrea Saltelli, Paola Annoni, Ivano Azzini, Francesca Campolongo, Marco Ratto,
+  and Stefano Tarantola.
+\newblock Variance based sensitivity analysis of model output. {D}esign and
+  estimator for the total sensitivity index.
+\newblock \emph{Computer Physics Communications}, 181\penalty0 (2):\penalty0
+  259--270, 2010.
+
+\bibitem[Santos~Silva and Tenreyro(2006)]{santos2006}
+J.~M.~C. Santos~Silva and Silvana Tenreyro.
+\newblock The log of gravity.
+\newblock \emph{Review of Economics and Statistics}, 88\penalty0 (4):\penalty0
+  641--658, 2006.
+
+\bibitem[Sheng et~al.(2010)Sheng, Holbrook, Kumaraguru, Cranor, and
+  Downs]{sheng2010}
+Steve Sheng, Mandy Holbrook, Ponnurangam Kumaraguru, Lorrie~Faith Cranor, and
+  Julie Downs.
+\newblock Who falls for phish? a demographic analysis of phishing
+  susceptibility and effectiveness of interventions.
+\newblock In \emph{Proceedings of the SIGCHI Conference on Human Factors in
+  Computing Systems}, pages 373--382, 2010.
+
+\bibitem[Stanislaw and Todorov(1999)]{stanislaw1999}
+Harold Stanislaw and Natasha Todorov.
+\newblock Calculation of signal detection theory measures.
+\newblock \emph{Behavior Research Methods, Instruments, \& Computers},
+  31\penalty0 (1):\penalty0 137--149, 1999.
+
+\bibitem[Tseloni and Pease(2003)]{tseloni2003}
+Andromachi Tseloni and Ken Pease.
+\newblock Repeat personal victimization: `boosts' or `flags'?
+\newblock \emph{British Journal of Criminology}, 43\penalty0 (1):\penalty0
+  196--212, 2003.
+
+\bibitem[{United Nations, Department of Economic and Social Affairs, Population
+  Division}(2024)]{wpp2024}
+{United Nations, Department of Economic and Social Affairs, Population
+  Division}.
+\newblock World population prospects 2024, 2024.
+\newblock R package wpp2024, version 1.1-3.
+
+\bibitem[Wager and Athey(2018)]{wager2018}
+Stefan Wager and Susan Athey.
+\newblock Estimation and inference of heterogeneous treatment effects using
+  random forests.
+\newblock \emph{Journal of the American Statistical Association}, 113\penalty0
+  (523):\penalty0 1228--1242, 2018.
+
+\bibitem[Wooldridge(2023)]{wooldridge2023}
+Jeffrey~M. Wooldridge.
+\newblock Simple approaches to nonlinear difference-in-differences with panel
+  data.
+\newblock \emph{The Econometrics Journal}, 26\penalty0 (3):\penalty0 C31--C66,
+  2023.
+
+\bibitem[Yadlowsky et~al.(2025)Yadlowsky, Fleming, Shah, Brunskill, and
+  Wager]{yadlowsky2025}
+Steve Yadlowsky, Scott Fleming, Nigam Shah, Emma Brunskill, and Stefan Wager.
+\newblock Evaluating treatment prioritization rules via rank-weighted average
+  treatment effects.
+\newblock \emph{Journal of the American Statistical Association}, 2025.
+
+\end{thebibliography}

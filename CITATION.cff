@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Who Falls, and Who Falls Again? Vigilance, Discernment and the Targeting of Scam Warnings"
+authors:
+  - family-names: Chongmankhong
+    given-names: Thanatchon
+date-released: 2026-11-16
+version: 1.1.0
+license: MIT
+type: software

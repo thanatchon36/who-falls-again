@@ -1,0 +1,28 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.misc}
+\setmainfont{Loma}[Scale=0.92]
+\newfontfamily\latinfont{TeX Gyre Termes}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\definecolor{scam}{HTML}{D55E00}\definecolor{legit}{HTML}{0072B2}
+\definecolor{bubble}{HTML}{EEF2F6}\definecolor{frame}{HTML}{3A3A3A}
+\newcommand{\phone}[6]{% x, sender, channel, text, verdict colour, verdict label + cue
+\begin{scope}[shift={(#1,0)}]
+ \draw[frame, line width=1.1pt, rounded corners=9pt, fill=white] (0,0) rectangle (4.1,4.75);
+ \fill[frame!12, rounded corners=6pt] (0.18,3.8) rectangle (3.92,4.5);
+ \node[anchor=west, font=\small\bfseries] at (0.3,4.29) {#2};
+ \node[anchor=west, font=\scriptsize\latinfont, text=black!60] at (0.3,3.98) {#3};
+ \node[anchor=north west, fill=bubble, rounded corners=6pt, text width=3.25cm, align=left,
+       font=\small, inner sep=5pt] at (0.25,3.57) {#4};
+ \node[anchor=south, font=\small\latinfont\bfseries, text=#5] at (2.05,0.22) {#6};
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}
+\phone{0}{SRB-Alert}{SMS}{SRB: บัญชีของท่านจะถูกระงับภายใน 24 ชม. เนื่องจากไม่ได้ยืนยันข้อมูล กรุณายืนยันที่ srb-verify-th.example}{scam}{Scam (T01)}
+\phone{4.45}{NakhonEnergy}{SMS}{พลังงานนคร: ค่าไฟฟ้าเดือนนี้ 1,245.50 บาท ครบกำหนดชำระ 25 ของเดือน ชำระผ่านแอปธนาคารของท่านด้วยรหัสผู้ใช้ไฟ 0012345678}{legit}{Genuine (B03)}
+\phone{8.9}{Ploy HR}{Facebook Messenger}{สวัสดีค่ะ บริษัทเรากำลังรับพนักงานกดไลค์สินค้าออนไลน์ ทำที่บ้าน วันละ 500--3,000 บาท เริ่มงานต้องโอนค่าลงทะเบียน 300 บาท}{scam}{Scam (B05)}
+\phone{13.35}{SongWai}{SMS}{ส่งไว: พัสดุ TH8813320 มีค่าเก็บเงินปลายทาง 350 บาท จะจัดส่งพรุ่งนี้ 9:00--12:00 ชำระกับพนักงานเมื่อได้รับของ}{legit}{Genuine (T09)}
+\end{tikzpicture}
+\end{document}

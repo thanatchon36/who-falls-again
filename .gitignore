@@ -1,0 +1,12 @@
+__pycache__/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.blg
+*.synctex.gz
+data/raw/thai_sms/
+data/raw/thai_sources/raw/
+data/raw/thai_sources/pier245/PIER_DP245.pdf
+logs/

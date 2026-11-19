@@ -1,0 +1,78 @@
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proof of \cref{prop:vig}.} Differentiating \eqref{eq:U},
+\[
+\frac{\partial U}{\partial c}=\pi L\,\phi\!\left(c+\tfrac d2\right)-(1-\pi)B\,\phi\!\left(c-\tfrac d2\right).
+\]
+Since $\phi(c+d/2)/\phi(c-d/2)=\exp\{-[(c+d/2)^2-(c-d/2)^2]/2\}=e^{-cd}$, the derivative is positive if and only if $\pi L e^{-cd}>(1-\pi)B$, that is, $c<c^*(d)$ as defined in \eqref{eq:cstar}. Hence $U$ is strictly increasing in $c$ below $c^*$ and strictly decreasing above it (single crossing). For $c\ge c^*$, $U(c+\Delta_c)-U(c)=\int_c^{c+\Delta_c}\partial U/\partial c\,\mathrm{d}u<0$; for $c+\Delta_c\le c^*$ the integrand is positive throughout. Numerically, the sign of $\partial U/\partial c$ agreed with the sign of $c^*-c$ in all 20{,}000 random draws of $(c,d,\pi,L,B)$, and a positive shift lowered $U$ in all draws with $c\ge c^*$. \hfill$\square$
+
+\paragraph{Proof of \cref{prop:disc}.} $\partial m/\partial d=-\tfrac12\phi(c+d/2)<0$ and $\partial f/\partial d=-\tfrac12\phi(c-d/2)<0$, so
+$\partial U/\partial d=\tfrac12[(1-\pi)B\phi(c-d/2)+\pi L\phi(c+d/2)]>0$. The magnitude $\tfrac12\phi(c+d/2)$ is maximised where $c+d/2=0$. Verified in 20{,}000 random draws; the grid maximiser at $d=2$ is $c=-1.00$. \hfill$\square$
+
+\paragraph{Proof of \cref{prop:target}.} For any rule $g$ treating a share $s$, $W(g)=E[(\tau-\kappa)g]$. Among rules with $E[g]=s$, $E[\tau g]$ is maximised by $g=\mathbf 1\{\tau\ge t_s\}$ (a rearrangement argument: any other rule swaps some mass from higher to lower $\tau$). The risk rule achieves the maximum if and only if it treats the same set up to measure zero; if $\tau$ is increasing in $r$, the upper level sets coincide. Otherwise the difference in welfare is the stated expectation, which is positive because the oracle set has strictly higher $\tau$ on the symmetric difference. \hfill$\square$
+
+\paragraph{Proof of \cref{prop:flag}.} Under flag, counts in disjoint windows are independent conditional on $\eta$, with $N(w)\mid\eta\sim\text{Poisson}(\Lambda\eta)$. Then $E[N(w_\ell)\mid N(w_0)\ge1]=\Lambda E[\eta\mid N(w_0)\ge 1]$ for every $\ell\ge 1$, and $E[N(w_\ell)]=\Lambda E[\eta]$, so the ratio is free of $\ell$. It exceeds one by the covariance inequality whenever $\eta$ is non-degenerate, since $\Pr(N\ge1\mid\eta)$ is increasing in $\eta$. With $\eta\sim\text{Gamma}(k,1/k)$, $E[e^{-\Lambda\eta}]=(k/(k+\Lambda))^k$ and $E[\eta e^{-\Lambda\eta}]=(k/(k+\Lambda))^{k+1}$, giving the closed form. Under a stationary subcritical self-exciting process, the conditional intensity at lag $\ell$ given an event in $w_0$ equals the flag component plus the expected remaining excitation from events in and after $w_0$, which decays geometrically in $\ell$ at rate $e^{-\delta}$ per week; hence the ratio declines to the flag level. The simulation in \cref{fig:repeat}a has $\Lambda=0.012$ and $k=1$, for which the formula gives \rvrFlagTheory, against a simulated mean of \rvrFlag. \hfill$\square$
+
+\paragraph{Proof of \cref{prop:timing}.} $V(t_0)=e\int_{t_0}^{t_0+w}h(t)\,\mathrm dt$, which evaluates to the stated expression; its derivative in $t_0$ is $-e\,b\,e^{-\delta t_0}(1-e^{-\delta w})<0$. \hfill$\square$
+
+\section{Data provenance}\label{app:data}
+\Cref{tab:data} lists every data source, its use in the paper and its licence. Raw files are identified by their SHA256 hashes in \texttt{data/manifest.csv}; Thai figures are listed one per row, with URL and access date, in \texttt{data/raw/thai\_sources/sources.csv}.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Data sources. SHA256 hashes of every raw file are in \texttt{data/manifest.csv}.}
+\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}l X p{3.4cm}@{}}
+\toprule
+Source & Content and use & Licence\\
+\midrule
+ACCC Scamwatch & \nRows{} cells, Jan 2020--May 2025 (June 2023 missing); \nReports{} reports; age gradients, channel mix, event study. Copy from a public GitHub repository; 2024 cross-checked against a second, independent copy (exact match in the six common states) & ACCC; copy unlicensed\\
+FTC Consumer Sentinel & Data books 2020--2024: reports, share with loss, median loss by age and contact method; every figure re-read from official CSV files inside the archives & US government work\\
+UN WPP 2024 & Single-year population by sex, Thailand and Australia, 2023 estimates; denominators and synthetic population & CC BY 3.0 IGO\\
+Thai SMS corpus & \nThaiSMS{} scam SMS; aggregate lure taxonomy only (\cref{fig:lures}) & none; not redistributed\\
+Thai sources & Police 2025 complaints and damage, AOC 1441 statistics, GASA 2026 survey, NSO ICT survey 2024 Q3, Bank of Thailand measures, Emergency Decree and amendment, PIER DP 245; one row per number with URL and access date in \texttt{data/raw/thai\_sources/sources.csv} & official or secondary; raw news pages not redistributed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/fig15_lures.pdf}
+\caption{Lure categories in a public corpus of Thai scam SMS (keyword classification; share with a web link in brackets). Used to balance the stimulus bank; no message text is reproduced. Real data.}
+\label{fig:lures}
+\end{figure}
+
+\section{Microsimulation details}\label{app:microsim}
+\textbf{Population.} Ages are drawn from single-year 2023 estimates for Thai adults; sex from the age-specific female share. Covariates are standard normal with correlations to age and education chosen to be plausible (for example, digital literacy has correlation $-0.5$ with age). The indices that load $d$ and $c$ on covariates are residualised on age group, so that age gradients in $d$ and $c$ come only from the scenario.
+
+\textbf{Thai inputs.} The internet-use rates of the four NSO age bands (15--24, 25--39, 40--59, 60+) are mapped to the six model groups by averaging over single years of age. The central mean loss is police damage divided by complaints in 2025. The Australia-only version (no internet adjustment, mean loss 30{,}000 THB) is kept as a robustness check (\texttt{results/policies\_au.csv}); the experimental design of \cref{sec:experiment} uses that population, which affects only the simulated prior-victimisation covariate.
+
+\textbf{Calibration.} For each age group $a$ and scenario, a scalar $\theta_a$ shifts $c=c_{\mathrm{ref}}-w_c\theta_a$ and $d=d_{\mathrm{ref}}-w_d\theta_a$, with $(w_c,w_d)=(0,2)$, $(1,0)$ and $(0.5,1)$ in S1, S2 and S3; $\theta_a$ solves $E[m(c_i,d_i)\mid a]=m_a$ by Brent's method. The reference pair $(d_{\mathrm{ref}},c_{\mathrm{ref}})$ makes the 35--44 group act on 90\% of genuine messages and match its scam target. Exposure is gamma-distributed around the age-specific mean (shape 1.5), scaled so that incidence is 0.04 events per adult-year. The high-repeat scenario sets the boost to 1.0 extra approach per week and the frailty shape to 0.5. Loss sizes are lognormal ($\sigma=1.2$) around age-specific means that follow the Australian severity gradient.
+
+\textbf{Policy evaluation.} Annual outcomes are computed in closed form from the per-person rates (steady state, time-averaged warning effects). Repeat victimisation and rapid contact use a weekly stochastic simulation of 100{,}000 adults over three years after a one-year burn-in, with learning ($\Delta d=\Delta c=0.2$ after each event) and boost.
+
+\textbf{Sensitivity.} Sobol indices use Saltelli sampling with base sample 128 and twelve inputs (\nSobol{} evaluations of a 12{,}000-person population).
+
+\section{Pre-analysis plan (summary)}\label{app:pap}
+The full plan is in \texttt{pap/PAP.md}; its estimation code is \texttt{src/scamwarn/experiment.py} and \texttt{hte.py}. \textbf{Hypotheses.} H1 vigilance tax: V lowers both action rates, raises $c$ and does not raise $d$. H2 discernment gain: T raises $d$ and not $c$. H3 risk is not responsiveness: rank correlation between baseline susceptibility and the individual effect of T below 0.5. H4 decay: effects at four weeks at most half their test-block size. \textbf{Primary family}: scam-action rate, genuine-action rate, $\Delta c$ and $\Delta d$ from the message-level probit, for V and T; Romano--Wolf adjustment over the eight tests. \textbf{Heterogeneity}: causal forest with two-fold cross-fitting and known propensity; BLP $\beta_2$ test (one-sided 5\%); GATES by quintile; AUTOC with bootstrap s.e.; depth-2 policy tree versus ``train if 60+'' and ``train if digital literacy below median''. \textbf{Attrition}: tests by arm and \citet{lee2009} bounds. \textbf{Factorial caveat}: main effects average over the other arm; interactions are reported but not powered \citep{muralidharan2019}.
+
+\textbf{Status of the hypotheses in this version.}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X p{3.2cm}@{}}
+\toprule
+Hypothesis & Evidence in this paper & Status\\
+\midrule
+H1 vigilance tax & Theory (\cref{prop:vig}); simulation & to be tested\\
+H2 discernment gain & Theory (\cref{prop:disc}); simulation & to be tested\\
+H3 risk $\ne$ responsiveness & Microsimulation: rank correlation \rhoRiskTSthree{} (not $<0.5$) & not supported in simulation\\
+H4 decay & Built into the design & to be tested\\
+H5 frequency--severity inversion & Australia and United States, all years & supported (real data)\\
+H6 channel displacement & Event study fails pre-trends & inconclusive\\
+H7 boost & Microsimulation; model repeat share (\repShare\%) far below Thai survey (\thGasaRepeat\%) & illustrated; calibration gap\\
+H8 targeting beats age & Microsimulation (\netCateSthree{} vs \netOldTSthree{} THB) & supported in simulation\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Items to verify before submission}\label{app:verify}
+(i) All academic bibliographic entries. (ii) Registration date of the Australian SMS code (12 July 2022 from secondary sources). (iii) Secondary-sourced entries of \cref{tab:thai} and the Thai statistics in \cref{sec:background}, against official releases (police, AOC 1441, Royal Gazette). (iv) The GASA survey's methodology and the base and time window of its repeat-victimisation figure. (v) The Scamwatch data licence and an official data file: neither was found online; the ACCC/NASC report is CC BY 4.0 AU. (vi) Thai mobile-banking use by age (not found in the NSO release).

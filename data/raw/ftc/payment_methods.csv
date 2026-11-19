@@ -1,0 +1,52 @@
+year,payment_method,reports,total_reported_loss_usd,comparability_note
+2020,Credit Cards,188562,149000000,Comparable 2020-2024
+2020,Debit Card,132700,117000000,Comparable 2020-2024
+2020,Payment App or Service,127500,87000000,Comparable 2020-2024
+2020,Wire Transfer,118848,311000000,Comparable 2020-2024
+2020,Gift Card or Reload Card,99900,124000000,Comparable 2020-2024
+2020,Bank Transfer or Payment,36692,314000000,Comparable 2020-2024
+2020,Cash,31370,146000000,Comparable 2020-2024
+2020,Cryptocurrency,24738,129000000,Comparable 2020-2024
+2020,Check,17304,87000000,Comparable 2020-2024
+2020,Money Order,8352,26000000,Comparable 2020-2024
+2020,Other,2662,6000000,2020 only
+2021,Credit Cards,88354,181000000,Comparable 2020-2024
+2021,Payment App or Service,69753,130000000,Comparable 2020-2024
+2021,Debit Card,68937,140000000,Comparable 2020-2024
+2021,Gift Card or Reload Card,64638,233000000,Comparable 2020-2024
+2021,Wire Transfer,58026,482000000,Comparable 2020-2024
+2021,Cryptocurrency,39386,750000000,Comparable 2020-2024
+2021,Bank Transfer or Payment,38711,756000000,Comparable 2020-2024
+2021,Cash,12463,188000000,Comparable 2020-2024
+2021,Check,8412,153000000,Comparable 2020-2024
+2021,Money Order,3841,39000000,Comparable 2020-2024
+2022,Credit Cards,89736,219000000,Comparable 2020-2024
+2022,Debit Card,68233,196000000,Comparable 2020-2024
+2022,Payment App or Service,62137,163000000,Comparable 2020-2024
+2022,Cryptocurrency,52978,1434000000,Comparable 2020-2024
+2022,Gift Card or Reload Card,48800,228000000,Comparable 2020-2024
+2022,Bank Transfer or Payment,47782,1587000000,Comparable 2020-2024
+2022,Wire Transfer,45179,311000000,Comparable 2020-2024
+2022,Cash,12432,234000000,Comparable 2020-2024
+2022,Check,8564,178000000,Comparable 2020-2024
+2022,Money Order,3329,40000000,Comparable 2020-2024
+2023,Credit Cards,114348,246000000,Comparable 2020-2024
+2023,Debit Card,83370,220000000,Comparable 2020-2024
+2023,Payment App or Service,65305,210000000,Comparable 2020-2024
+2023,Bank Transfer or Payment,51221,1860000000,Comparable 2020-2024
+2023,Cryptocurrency,47537,1409000000,Comparable 2020-2024
+2023,Wire Transfer,42729,344000000,Comparable 2020-2024
+2023,Gift Card or Reload Card,41632,217000000,Comparable 2020-2024
+2023,Cash,13656,271000000,Comparable 2020-2024
+2023,Check,8603,209000000,Comparable 2020-2024
+2023,Money Order,3087,45000000,Comparable 2020-2024
+2024,Credit Cards,108881,275000000,Comparable 2020-2024
+2024,Payment App or Service,90571,391000000,Comparable 2020-2024
+2024,Debit Card,76285,180000000,Comparable 2020-2024
+2024,Bank Transfer or Payment,47336,2089000000,Comparable 2020-2024
+2024,Cryptocurrency,46899,1417000000,Comparable 2020-2024
+2024,Gift Card or Reload Card,41120,212000000,Comparable 2020-2024
+2024,Wire Transfer,40448,287000000,Comparable 2020-2024
+2024,Cash,13609,308000000,Comparable 2020-2024
+2024,Check,8098,225000000,Comparable 2020-2024
+2024,Money Order,2658,51000000,Comparable 2020-2024

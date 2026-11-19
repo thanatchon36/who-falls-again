@@ -1,0 +1,77 @@
+{
+ "fig02_sdt": {
+  "figure": "fig02_sdt",
+  "n_texts": 32,
+  "problems": []
+ },
+ "fig03_roc": {
+  "figure": "fig03_roc",
+  "n_texts": 40,
+  "problems": []
+ },
+ "fig04_welfare_map": {
+  "figure": "fig04_welfare_map",
+  "n_texts": 25,
+  "problems": []
+ },
+ "fig05_channel_age": {
+  "figure": "fig05_channel_age",
+  "n_texts": 94,
+  "problems": []
+ },
+ "fig06_freq_sev": {
+  "figure": "fig06_freq_sev",
+  "n_texts": 33,
+  "problems": []
+ },
+ "fig07_decomp": {
+  "figure": "fig07_decomp",
+  "n_texts": 21,
+  "problems": []
+ },
+ "fig08_event": {
+  "figure": "fig08_event",
+  "n_texts": 34,
+  "problems": []
+ },
+ "fig09_calibration": {
+  "figure": "fig09_calibration",
+  "n_texts": 66,
+  "problems": []
+ },
+ "fig10_repeat": {
+  "figure": "fig10_repeat",
+  "n_texts": 37,
+  "problems": []
+ },
+ "fig11_policy": {
+  "figure": "fig11_policy",
+  "n_texts": 29,
+  "problems": []
+ },
+ "fig12_sensitivity": {
+  "figure": "fig12_sensitivity",
+  "n_texts": 40,
+  "problems": []
+ },
+ "fig13_power": {
+  "figure": "fig13_power",
+  "n_texts": 43,
+  "problems": []
+ },
+ "fig14_hte": {
+  "figure": "fig14_hte",
+  "n_texts": 44,
+  "problems": []
+ },
+ "fig15_lures": {
+  "figure": "fig15_lures",
+  "n_texts": 25,
+  "problems": []
+ },
+ "fig17_thai": {
+  "figure": "fig17_thai",
+  "n_texts": 46,
+  "problems": []
+ }
+}

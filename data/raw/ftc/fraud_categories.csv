@@ -1,0 +1,51 @@
+year,rank,category,reports,share_reporting_loss,total_reported_loss_usd,median_reported_loss_usd,source_scope,share_of_all_fraud_reports,share_of_total_reported_loss,loss_per_category_report_usd
+2020,1,Imposter Scams,498278,0.22,1190000000,850,Annual top 10 fraud categories,0.228094,0.360016,2388.23
+2020,2,Online Shopping and Negative Reviews,352805,0.7,246000000,100,Annual top 10 fraud categories,0.161501,0.074423,697.27
+2020,3,Internet Services,123749,0.39,170000000,210,Annual top 10 fraud categories,0.056648,0.051431,1373.75
+2020,4,"Prizes, Sweepstakes and Lotteries",116205,0.1,166000000,1000,Annual top 10 fraud categories,0.053194,0.050221,1428.51
+2020,5,Telephone and Mobile Services,81221,0.22,32000000,225,Annual top 10 fraud categories,0.03718,0.009681,393.99
+2020,6,"Travel, Vacations and Timeshare Plans",73388,0.53,175000000,1100,Annual top 10 fraud categories,0.033594,0.052943,2384.59
+2020,7,Business and Job Opportunities,58263,0.38,168000000,1950,Annual top 10 fraud categories,0.026671,0.050826,2883.48
+2020,8,Health Care,49821,0.39,21000000,134,Annual top 10 fraud categories,0.022806,0.006353,421.51
+2020,9,Foreign Money Offers and Fake Check Scams,38420,0.23,46000000,1980,Annual top 10 fraud categories,0.017587,0.013917,1197.29
+2020,10,Investment Related,24647,0.78,387000000,1566,Annual top 10 fraud categories,0.011283,0.117081,15701.71
+2021,1,Imposter Scams,984756,0.17,2331000000,1000,Annual top 10 fraud categories,0.353065,0.395537,2367.08
+2021,2,Online Shopping and Negative Reviews,397826,0.52,392000000,150,Annual top 10 fraud categories,0.142633,0.066517,985.36
+2021,3,"Prizes, Sweepstakes and Lotteries",148243,0.12,255000000,968,Annual top 10 fraud categories,0.05315,0.04327,1720.15
+2021,4,Internet Services,103501,0.23,216000000,500,Annual top 10 fraud categories,0.037108,0.036652,2086.94
+2021,5,Business and Job Opportunities,103003,0.25,206000000,1991,Annual top 10 fraud categories,0.03693,0.034955,1999.94
+2021,6,Telephone and Mobile Services,92716,0.12,21000000,250,Annual top 10 fraud categories,0.033242,0.003563,226.5
+2021,7,Investment Related,78988,0.73,1679000000,3000,Annual top 10 fraud categories,0.02832,0.284902,21256.39
+2021,8,Health Care,63333,0.13,17000000,197,Annual top 10 fraud categories,0.022707,0.002885,268.42
+2021,9,"Travel, Vacations and Timeshare Plans",53891,0.24,95000000,1112,Annual top 10 fraud categories,0.019322,0.01612,1762.82
+2021,10,Foreign Money Offers and Fake Check Scams,39139,0.26,78000000,2000,Annual top 10 fraud categories,0.014033,0.013235,1992.9
+2022,1,Imposter Scams,725989,0.22,2667000000,1000,Annual top 10 fraud categories,0.306386,0.304196,3673.61
+2022,2,Online Shopping and Negative Reviews,327000,0.47,358000000,180,Annual top 10 fraud categories,0.138002,0.040833,1094.8
+2022,3,"Prizes, Sweepstakes and Lotteries",143132,0.13,302000000,907,Annual top 10 fraud categories,0.060405,0.034446,2109.94
+2022,4,Investment Related,104703,0.74,3820000000,5000,Annual top 10 fraud categories,0.044187,0.435707,36484.15
+2022,5,Business and Job Opportunities,92723,0.32,367000000,2000,Annual top 10 fraud categories,0.039131,0.04186,3958.03
+2022,6,Internet Services,90748,0.05,29000000,300,Annual top 10 fraud categories,0.038298,0.003308,319.57
+2022,7,Telephone and Mobile Services,89288,0.09,21000000,200,Annual top 10 fraud categories,0.037682,0.002395,235.19
+2022,8,Health Care,68496,0.07,17000000,258,Annual top 10 fraud categories,0.028907,0.001939,248.19
+2022,9,"Travel, Vacations and Timeshare Plans",62445,0.17,104000000,1259,Annual top 10 fraud categories,0.026353,0.011862,1665.47
+2022,10,Foreign Money Offers and Fake Check Scams,40903,0.32,124000000,2000,Annual top 10 fraud categories,0.017262,0.014143,3031.56
+2023,1,Imposter Scams,853935,0.21,2668000000,800,Annual top 10 fraud categories,0.332755,0.266233,3124.36
+2023,2,Online Shopping and Negative Reviews,368379,0.53,392000000,125,Annual top 10 fraud categories,0.143547,0.039117,1064.12
+2023,3,"Prizes, Sweepstakes and Lotteries",157520,0.13,338000000,878,Annual top 10 fraud categories,0.061381,0.033728,2145.76
+2023,4,Investment Related,107699,0.75,4642000000,7768,Annual top 10 fraud categories,0.041967,0.463213,43101.61
+2023,5,Business and Job Opportunities,107134,0.32,491000000,2137,Annual top 10 fraud categories,0.041747,0.048996,4583.05
+2023,6,Internet Services,98717,0.07,36000000,250,Annual top 10 fraud categories,0.038467,0.003592,364.68
+2023,7,Telephone and Mobile Services,94261,0.11,19000000,206,Annual top 10 fraud categories,0.036731,0.001896,201.57
+2023,8,Health Care,71518,0.07,17000000,300,Annual top 10 fraud categories,0.027869,0.001696,237.7
+2023,9,"Travel, Vacations and Timeshare Plans",55063,0.22,122000000,1187,Annual top 10 fraud categories,0.021457,0.012174,2215.64
+2023,10,Foreign Money Offers and Fake Check Scams,32164,0.34,138000000,1900,Annual top 10 fraud categories,0.012533,0.013771,4290.51
+2024,1,Imposter Scams,845806,0.22,2952000000,800,Annual top 10 fraud categories,0.325225,0.235459,3490.16
+2024,2,Online Shopping and Negative Reviews,383441,0.76,432000000,130,Annual top 10 fraud categories,0.147439,0.034457,1126.64
+2024,3,Business and Job Opportunities,126217,0.36,751000000,2250,Annual top 10 fraud categories,0.048532,0.059902,5950.07
+2024,4,Investment Related,118960,0.79,5697000000,9196,Annual top 10 fraud categories,0.045742,0.454408,47890.05
+2024,5,Internet Services,118261,0.28,164000000,300,Annual top 10 fraud categories,0.045473,0.013081,1386.76
+2024,6,"Prizes, Sweepstakes and Lotteries",97350,0.22,351000000,1000,Annual top 10 fraud categories,0.037433,0.027997,3605.55
+2024,7,Telephone and Mobile Services,92520,0.39,56000000,240,Annual top 10 fraud categories,0.035575,0.004467,605.27
+2024,8,Health Care,78763,0.51,80000000,283,Annual top 10 fraud categories,0.030286,0.006381,1015.71
+2024,9,"Travel, Vacations and Timeshare Plans",58347,0.67,274000000,922,Annual top 10 fraud categories,0.022435,0.021855,4696.04
+2024,10,Mortgage Foreclosure Relief and Debt Management,34159,0.21,82000000,1500,Annual top 10 fraud categories,0.013135,0.006541,2400.54

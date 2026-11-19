@@ -1,0 +1,27 @@
+{
+  "manifest_files": 39,
+  "scamwatch_rows": 311136,
+  "scamwatch_reports": 1360208,
+  "scamwatch_loss_aud": 1910742890.24,
+  "scamwatch_first_month": "2020-01-01",
+  "scamwatch_last_month": "2025-05-01",
+  "scamwatch_n_months": 64,
+  "scamwatch_missing_months": [
+    "2023-06-01"
+  ],
+  "scamwatch_known_age_share": 0.7374989707456506,
+  "scamwatch_cells_n1_share": 0.51547233364188,
+  "crosscheck_2024": {
+    "copyB_reports": 216629,
+    "copyA_same_states_reports": 216629,
+    "match": true
+  },
+  "ftc_raw_match": {
+    "2020": true,
+    "2021": true,
+    "2022": true,
+    "2023": true,
+    "2024": true
+  },
+  "thai_sms_scam_n": 459
+}

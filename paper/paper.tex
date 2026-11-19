@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,threeparttable,multirow}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.misc,calc}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{numbers.tex}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\simtag}{{\footnotesize\textsf{SIMULATED}}}
+\newcommand{\tv}{$^{\dagger}$}
+\definecolor{scamc}{HTML}{D55E00}\definecolor{legc}{HTML}{0072B2}\definecolor{grnc}{HTML}{009E73}
+
+\title{Who Falls, and Who Falls Again?\\[2pt]
+{\large Vigilance, Discernment and the Targeting of Scam Warnings}\\[2pt]
+{\normalsize Theory, Cross-Country Complaint Evidence, a Calibrated Microsimulation for Thailand,\\ and a Pre-Registered Experiment Design}}
+
+\author{Thanatchon Chongmankhong\\ Independent Researcher}
+\date{November 2026}
+\renewcommand{\headeright}{Preprint}
+\renewcommand{\undertitle}{Preprint}
+\renewcommand{\shorttitle}{Vigilance, Discernment and Scam Warnings}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scam warnings are usually judged by whether people fall for fewer scams. We argue that this criterion is incomplete and can be misleading. In a signal-detection model of how people respond to messages, a warning can lower scam compliance in two different ways: by making people more suspicious of \emph{everything} (a higher criterion, ``vigilance'') or by making them better at telling scams from genuine messages (higher discernment). We show that vigilance raises welfare only for people who were under-vigilant to begin with, whereas discernment raises welfare for everyone; that repeat victimisation can be split into persistent vulnerability (``flag'') and post-victimisation targeting (``boost'') by how repeat risk decays with time; and that targeting by risk coincides with targeting by benefit only under a monotonicity condition. We then bring four kinds of evidence. (i) In \nReports{} Australian Scamwatch reports (2020--2025) and US Consumer Sentinel tables (2020--2024), older adults report a loss \emph{less} often but lose more when they do; a channel-level event study of SMS anti-scam rules fails its pre-trend test, which we report as a negative result. (ii) A microsimulation of Thai adults, calibrated to the Australian age gradients, Thai police loss data and Thai internet-use rates by age, shows that three decompositions of susceptibility fit the complaint data equally well yet rank warning policies differently. Under central assumptions, a universal vigilance campaign is close to break-even on net (between \netVStwo{} and \netVSone{} THB per adult per year across scenarios) while leaving \shareVnegSthree\% of adults individually worse off, whereas universal discernment training raises welfare by \netTSthree{} THB; vigilance pays only if a wrongly ignored genuine message is worth less than about \breakevenB{} THB. The model under-predicts the repeat victimisation reported in a Thai survey, which we flag. (iii) A pre-registered $2\times2$ experiment for Thailand, with a Thai stimulus bank, power analysis and analysis code run end-to-end on simulated data, shows that the usual person-level $d'$ falsely attributes a criterion shift to discernment in \pmHautusV\% of simulated runs, whereas a message-level probit is correctly sized. (iv) Targeting warnings by estimated benefit beats targeting by age by a wide margin in the simulation, and simple pre-specified rules perform as well as data-driven trees at feasible sample sizes. No Thai individual-level data were collected; Thai aggregates are used only for calibration and validation, and all Thai policy results are model-based and labelled as such.
+\end{abstract}
+
+\keywords{scams \and fraud \and signal detection theory \and warnings \and repeat victimisation \and heterogeneous treatment effects \and policy learning \and Thailand}
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+Online scams have become one of the most widespread forms of property crime in many middle- and high-income economies, and Thailand has been among the most affected countries in Southeast Asia. Governments, banks and telecommunications firms have responded with an expanding set of measures, of which the cheapest and most common is the public warning: an SMS, an in-app banner, a television spot or a poster telling people that scammers are everywhere and that they should be careful. In 2025 alone, Thai police received \thPoliceCases{} online-fraud complaints with reported damage of \thPoliceDamageBn{} billion baht \citep{police2025}. A recent PIER discussion paper asks who is most susceptible to online financial scams \citep{pier245}. In a survey of 200 people with scam experience and an experiment with \thPierN{} participants, \citet{pier245} find that emotions during the encounter, such as greed, excitement and time pressure, matter more than personality or demographics, and conclude that education and factual warnings alone may not prevent victimisation. This paper asks the next question: \emph{what reduces susceptibility, for whom, and at what cost?} We also argue that the way susceptibility is usually measured, by how many people act on a scam, can make the answer look better or worse than it is.
+
+Our starting point is a simple observation. A warning that makes people act on fewer scam messages is usually counted as a success. But people also receive many genuine messages that ask them to act: bills to pay, parcels to collect, appointments to confirm, money to send to relatives. A warning that works only by making people suspicious of every message will also make them ignore genuine ones. Whether that warning raises welfare depends on how many genuine messages are lost for each scam avoided, a quantity that most evaluations do not measure. In the experiment of \citet{pier245}, for instance, \thPierClosed\% of participants closed a fake prize pop-up immediately and \thPierDisclosed\% disclosed information, but no genuine message was shown, so caution and discernment cannot be separated. The same point has recently been made about misinformation interventions, where several celebrated ``inoculation'' effects turn out to be shifts in scepticism rather than gains in discernment \citep{guay2023,modirrousta2023}. Our contribution is to develop it formally for scams, where the costs on both sides are monetary and can be compared, and to carry it through to data, policy simulation and experimental design.
+
+A hypothetical example makes the problem concrete. Suppose that before a warning, people act on 30\% of scam messages and 90\% of genuine ones, and that afterwards the figures are 20\% and 75\%. Scam compliance has fallen by a third. In signal-detection terms, however, discernment $d$ has \emph{fallen} from \exDb{} to \exDa{} while the criterion $c$ has risen from \exCb{} to \exCa{} (\cref{fig:roc}b). The warning bought suspicion, not judgement.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small,
+  box/.style={rectangle, rounded corners=3pt, draw=black!55, fill=black!3, minimum height=9mm, text width=24mm, align=center},
+  iv/.style={rectangle, rounded corners=3pt, draw=grnc, fill=grnc!8, text width=27mm, align=center, font=\footnotesize, minimum height=8mm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!65}]
+\node[box] (a) {Scam approach\\(exposure $\lambda$)};
+\node[box, right=7mm of a] (b) {Decision:\\act or not ($d$, $c$)};
+\node[box, right=7mm of b] (c) {Transfer\\completed ($q$)};
+\node[box, right=7mm of c] (d) {Loss $L$\\(victimisation)};
+\node[box, right=7mm of d, fill=scamc!8, draw=scamc] (e) {Repeat targeting\\(boost)};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+\draw[arr, scamc] (e.north) -- ++(0,6mm) -| (a.north);
+\node[iv, below=6mm of a] (i1) {Telco/platform\\blocking};
+\node[iv, below=6mm of b] (i2) {Vigilance warning ($c\uparrow$)\\ Training ($d\uparrow$)};
+\node[iv, below=6mm of c] (i3) {Transfer-time friction ($q\downarrow$)};
+\node[iv, below=6mm of d] (i4) {Recovery and reporting};
+\node[iv, below=6mm of e] (i5) {Rapid\\post-victim contact};
+\foreach \x/\y in {i1/a,i2/b,i3/c,i4/d,i5/e} \draw[-{Stealth[length=1.8mm]}, grnc] (\x) -- (\y);
+\node[font=\footnotesize, text=scamc, above=7mm of c] {victims are approached again};
+\end{tikzpicture}}
+\caption{The scam funnel and the intervention points studied in this paper. Exposure $\lambda$, discernment $d$, criterion $c$, completion probability $q$, loss $L$ and post-victimisation boost are the model's primitives (Sections~\ref{sec:theory}--\ref{sec:repeat}).}
+\label{fig:funnel}
+\end{figure}
+
+The paper proceeds in four steps, each with a clear epistemic status.
+
+\textbf{Theory (\cref{sec:theory,sec:repeat}).} We model message responses with equal-variance signal detection theory \citep{green1966,macmillan2005}. \Cref{prop:vig} shows that a vigilance warning raises a person's welfare if and only if that person's criterion lies below its optimum; \cref{prop:disc} shows that discernment gains always raise welfare. \Cref{prop:target} gives the condition under which targeting the highest-risk people is the same as targeting those who benefit most. \Cref{prop:flag} shows that persistent vulnerability (``flag'') produces a repeat-victimisation ratio that is flat in the time since the first event, whereas post-victimisation targeting (``boost'') produces one that decays, which separates the two classic explanations of repeat victimisation \citep{farrell1993,tseloni2003,johnson2008}. \Cref{prop:timing} prices the speed of post-victim contact. All propositions are proved in \cref{app:proofs} and checked numerically.
+
+\textbf{Real data (\cref{sec:empirics}).} We use \nReports{} Australian Scamwatch reports from January 2020 to May 2025 and the US Federal Trade Commission's Consumer Sentinel tables for 2020--2024. Both show a \emph{frequency--severity inversion}: the share of reports that involve a loss falls with age (Australia: from \auShareYoung\% at ages 18--24 to \auShareOld\% at 65+; United States 2024: from \usShareYoung\% to \usShareOld\%) while the loss per loss-report rises. A channel-level event study of Australian rules that extended call-blocking obligations to SMS fails its pre-trend test; we report it as a negative result and explain why complaint data are poorly suited to evaluating channel-specific measures.
+
+\textbf{Calibrated microsimulation (\cref{sec:microsim}).} We build a synthetic population of Thai adults from UN population estimates and calibrate susceptibility and severity to the Australian age gradients, exposure to those gradients scaled by Thai internet use by age, and the mean loss to Thai police data. Complaint data identify how often people comply, but not whether low compliance reflects discernment or caution. Three observationally equivalent scenarios therefore bracket the decomposition. Discernment training raises welfare in all three, by far more than universal vigilance, which is close to break-even on net while making most adults individually worse off. A global sensitivity analysis shows that the value of a genuine message is the decisive unknown for vigilance. We test the model against Thai data it was not fitted to and report where it fails.
+
+\textbf{A pre-registered experiment (\cref{sec:experiment}).} We design a $2\times2$ survey experiment for Thailand that measures both sides of the trade-off, provide a 40-message Thai stimulus bank with fictitious brands and inactive links, and run the complete pre-specified analysis on data simulated from the microsimulation. The dry run taught us something we did not expect: with 8+8 test messages per person, the standard person-level $d'$ registers a pure criterion shift as a change in discernment in \pmHautusV\% of runs, while a message-level probit rejects at \pmProbitV\% (nominal 5\%). We therefore pre-register the probit as the primary estimator.
+
+\paragraph{What this paper does not claim.} No individual-level data were collected from Thai respondents for this version. Thai aggregate statistics (police, the anti-scam hotline, the national ICT survey and one private survey) are used to calibrate and test the model; several of them come from news reports quoting officials and are marked as secondary. Every Thai policy result in \cref{sec:microsim,sec:experiment,sec:targeting} comes from a model whose remaining levels are assumptions, listed with ranges in \cref{tab:assumptions}, and is marked as simulated. The Australian age gradients are real but their transfer to Thailand is an assumption. The paper's empirical contributions are the cross-country complaint-data facts; its other contributions are theoretical and methodological, and the experiment is designed to test the predictions that the simulation can only illustrate.
+
+%=====================================================================
+\section{Background and related literature}\label{sec:background}
+
+\subsection{Thailand's scam landscape and policy response}
+\textbf{Scale.} Thai police recorded \thPoliceCases{} online-fraud complaints in 2025, with reported damage of \thPoliceDamageBn{} billion baht, or about \thMeanLoss{} baht per complaint; victims aged 31--40 made up \thShareThirty\% of the total \citep{police2025}. The Anti Online Scam Operation Center (AOC 1441), whose statistics begin on 1 November 2023, received about \thAocCalls{} million calls and suspended \thAocAccounts{} bank accounts by August 2025, most of them linked to fraudulent buying and selling, fake side-income offers, prize scams and investment scams \citep{aoc1441}. In a 2026 survey of 1{,}290 Thai adults, \thGasaEncounter\% had encountered a scam in the past year, \thGasaLost\% had lost money or shared information that led to a loss, and \thGasaReported\% had reported to the authorities; \thGasaRepeat\% of victims said they had been scammed more than once \citep{gasa2026}. The survey's methodology was not available to us, and its repeat figure rests on a small base of victims. Internet use is near-universal among Thais under 40 (\thNetYoung\% at ages 15--24) but much lower among those aged 60 and over (\thNetOld\%) \citep{nso2024}, a contrast with Australia that matters for the calibration of \cref{sec:microsim}.
+
+\textbf{Policy.} \Cref{tab:thai} lists the main measures by funnel stage, with their sources. Most act on exposure (blocking and account suspension) and completion (verifying large transfers, freezing mule accounts). The measures that act on the decision itself are mainly public warnings.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Selected Thai anti-scam measures, by funnel stage. Source type: P = primary (official document), S = secondary (news or law-firm summary quoting officials). Sources: Emergency Decree \citep{decree2566}; Bank of Thailand \citep{bot2023}; AOC 1441 \citep{aoc1441}; 2025 amendment \citep{lawplus2025}.}
+\label{tab:thai}
+\begin{tabularx}{\linewidth}{@{}l X p{2.3cm} l@{}}
+\toprule
+Stage & Measure & Date & Source\\
+\midrule
+Exposure & Emergency Decree on Measures for the Prevention and Suppression of Technological Crimes: information sharing between banks and operators; suspension of suspicious accounts & in force 17 Mar 2023 & P; date S\\
+Decision & Banks and payment providers may not send links in SMS or e-mail, nor links requesting personal data via social media & announced 9 Mar 2023 & P\\
+Completion & One username and one device per mobile-banking app; facial verification for transfers above 50{,}000 baht and for raising the daily limit above 50{,}000 baht; prior notification of each transaction & announced 9 Mar 2023 & P\\
+Completion & Near real-time detection and temporary freezing of suspicious (mule) transactions; 24-hour victim hotline at every institution & announced 9 Mar 2023 & P\\
+Recovery & AOC 1441 hotline and account suspension & from 1 Nov 2023 & S\\
+Liability & Amendment (No.~2) B.E.~2568: liability of financial institutions, payment providers, telecom operators and related service providers & in force 13 Apr 2025 & S\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Related literature}
+\emph{Psychology of scam compliance.} Scam victims are not uniformly gullible; susceptibility depends on the lure, on the message channel and on transient states such as urgency and emotional arousal \citep{lea2009,modic2013,norris2019}. Survey evidence for the United States finds high prevalence of attempted fraud among older adults but a mixed relationship between age and losses \citep{burnes2017,deliema2020,anderson2019ftc}. Victims face stigma and under-report \citep{cross2015,cross2016}, which shapes every complaint dataset including the ones used here.
+
+\emph{Interventions.} Educational videos reduced susceptibility to investment-fraud pitches in a large online experiment, with effects that decayed over time \citep{burke2022}. Anti-phishing training has a long history with mixed field results; in one large organisational study, embedded training made some employees more, not less, susceptible \citep{sheng2010,kumaraguru2010,lain2022}. In the misinformation literature, \citet{guay2023} and \citet{modirrousta2023} argue that interventions must be evaluated by discernment rather than by belief in false items alone, since a general increase in scepticism also lowers belief in true items. We bring this argument to scams, where both errors have monetary prices and can therefore be weighed in a common welfare metric.
+
+\emph{Repeat victimisation.} Criminology distinguishes ``flag'' explanations (persistent characteristics that make some people repeatedly vulnerable) from ``boost'' explanations (an event that raises the risk of the next one), and uses the time course of repeat risk to tell them apart \citep{farrell1993,pease1998,tseloni2003,johnson2008}. The econometric counterpart is the distinction between heterogeneity and state dependence \citep{heckman1981}. In fraud, boost has a concrete mechanism: victims' details are resold and recovery scams target people who have just lost money.
+
+\emph{Heterogeneous effects and targeting.} We draw on causal forests \citep{wager2018,athey2019grf}, generic machine-learning inference on heterogeneous effects \citep{chernozhukov2018generic}, rank-weighted average treatment effects \citep{yadlowsky2025}, and policy learning \citep{kitagawa2018,athey2021policy}. A recurring practical question is whether learned targeting rules beat simple ones at realistic sample sizes; our design simulation addresses it directly.
+
+%=====================================================================
+\section{A signal-detection model of scam warnings}\label{sec:theory}
+
+\subsection{Set-up}
+A person receives messages that ask her to act (click, reply, give information, transfer money). A share $\pi$ are scams. Each message produces a perceived-legitimacy signal $x$, distributed $N(+d/2,1)$ for genuine and $N(-d/2,1)$ for scam messages, and she acts if and only if $x>c$. Discernment $d\ge 0$ measures how well she separates the two kinds; the criterion $c$ measures how much evidence she requires. Writing $\Phi$ and $\phi$ for the standard normal distribution and density,
+\begin{equation}
+m(c,d)=\Pr(\text{act}\mid\text{scam})=\Phi\!\left(-c-\tfrac{d}{2}\right),\qquad
+f(c,d)=\Pr(\text{ignore}\mid\text{genuine})=\Phi\!\left(c-\tfrac{d}{2}\right).
+\end{equation}
+Acting on a scam costs $L$ in expectation (the loss given compliance, which includes the probability that compliance is carried through to a transfer); ignoring a genuine message forgoes a benefit $B$. The expected payoff per message is
+\begin{equation}\label{eq:U}
+U(c,d)=(1-\pi)\,B\,\bigl[1-f(c,d)\bigr]-\pi\,L\,m(c,d),
+\end{equation}
+which is maximised at
+\begin{equation}\label{eq:cstar}
+c^{*}(d)=\frac{1}{d}\,\ln\frac{\pi L}{(1-\pi)B}.
+\end{equation}
+Scams are rare relative to genuine messages ($\pi$ small), so the optimal criterion is lenient unless losses are very large relative to $B$. This base-rate logic drives several results below.
+
+\subsection{Two kinds of warning}
+We model a \emph{vigilance warning} as a shift $c\mapsto c+\Delta_c$ with $\Delta_c>0$ and \emph{discernment training} as $d\mapsto d+\Delta_d$ with $\Delta_d>0$. \Cref{fig:sdt} illustrates both.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig02_sdt.pdf}
+\caption{Two ways a warning can reduce scam compliance. (a) A vigilance warning moves the criterion: fewer scams are acted on (red area), but more genuine messages are ignored (blue area). (b) Training separates the distributions: both error rates fall at a fixed criterion. Illustrative values: $d=2$, $\Delta_c=0.7$, $\Delta_d=0.9$.}
+\label{fig:sdt}
+\end{figure}
+
+\begin{proposition}[Vigilance helps only the under-vigilant]\label{prop:vig}
+$\partial U/\partial c>0$ if and only if $c<c^{*}(d)$. Hence a vigilance warning with $\Delta_c>0$ strictly lowers $U$ for every person with $c\ge c^{*}(d)$, and strictly raises it for every person with $c+\Delta_c\le c^{*}(d)$.
+\end{proposition}
+
+\begin{proposition}[Discernment always helps]\label{prop:disc}
+At any fixed criterion, $\partial m/\partial d<0$, $\partial f/\partial d<0$ and $\partial U/\partial d>0$. The reduction in scam compliance from a marginal gain in $d$ is largest for people with $c=-d/2$.
+\end{proposition}
+
+\Cref{prop:vig} says that the welfare effect of a vigilance warning has the sign of $c^{*}-c$, which differs across people. A campaign that raises everyone's criterion is therefore a transfer from the over-vigilant (who lose genuine messages) to the under-vigilant (who avoid scams). An evaluation that counts only scams avoided records the second group's gain and ignores the first group's loss. \Cref{prop:disc} has no such ambiguity. Its corollary for evaluation is direct: the outcome that tracks welfare without knowing anyone's $(\pi,L,B)$ is discernment, not compliance. \Cref{fig:roc}a shows the geometry in the space of the two action rates: vigilance moves a person along her receiver-operating characteristic (ROC) curve, training moves her to a higher curve.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig03_roc.pdf}
+\caption{(a) In the space of action rates, a vigilance warning moves a person along her ROC curve while training moves her to a higher one. (b) The hypothetical evaluation of the introduction: compliance with scams falls by a third, but the implied discernment falls from \exDb{} to \exDa. Hypothetical numbers.}
+\label{fig:roc}
+\end{figure}
+
+\Cref{fig:welfare} maps the annual welfare change from a vigilance warning ($\Delta_c=0.3$) across $(d,c)$ for a person with average exposure and average loss at the central parameter values of \cref{sec:microsim}. The solid line is $c^{*}(d)$; the dashed line is where the effect of a finite shift changes sign. The dots are simulated Thai adults; under the central assumptions most of them are made worse off by a vigilance warning (\shareVnegSthree\% in scenario S3, allowing for individual exposure and loss), because scam approaches are rare relative to genuine messages. We return to how robust this is in \cref{sec:sensitivity}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/fig04_welfare_map.pdf}
+\caption{Annual welfare change (THB) from a vigilance warning that raises the criterion by 0.3, by discernment $d$ and criterion $c$, at central parameter values (\cref{tab:assumptions}). Solid line: optimal criterion $c^*(d)$; dashed line: zero-effect boundary for the finite shift. Dots: a simulated sample of Thai adults (scenario S3). \simtag.}
+\label{fig:welfare}
+\end{figure}
+
+\subsection{Targeting}
+Let $\tau(x)$ be the net welfare gain from treating a person with characteristics $x$, $\kappa$ the cost per person treated, and $r(x)$ a risk score such as expected annual loss.
+\begin{proposition}[Risk is not responsiveness]\label{prop:target}
+Among rules that treat a share $s$ of the population, the rule that treats the top $s$ by $\tau$ maximises welfare. The rule that treats the top $s$ by risk $r$ attains the same welfare if and only if, up to a null set, the upper $s$-level sets of $r$ and $\tau$ coincide; a sufficient condition is that $\tau$ is increasing in $r$. Otherwise the welfare loss is $E\bigl[(\tau-\kappa)(\mathbf 1\{\tau\ge t_s\}-\mathbf 1\{r\ge r_s\})\bigr]>0$, where $t_s$ and $r_s$ are the $(1-s)$-quantiles.
+\end{proposition}
+Combined with \cref{prop:vig}, \cref{prop:target} shows why age-based targeting of vigilance warnings can fail even when older adults lose more: if older adults' lower compliance reflects a higher criterion, they are the people for whom more vigilance is least valuable.
+
+%=====================================================================
+\section{Repeat victimisation: flag versus boost}\label{sec:repeat}
+
+Let $N_i(w)$ be the number of victimisations of person $i$ in a time window $w$ of fixed length, and define the repeat-victimisation ratio at lag $\ell$ as
+\begin{equation}
+\mathrm{RVR}(\ell)=\frac{E[N(w_\ell)\mid N(w_0)\ge 1]}{E[N(w_\ell)]},
+\end{equation}
+where $w_\ell$ starts $\ell$ windows after the reference window $w_0$. Under \emph{flag}, person $i$ has a time-invariant hazard $\lambda\eta_i$ with frailty $\eta_i$ and events are conditionally independent. Under \emph{boost}, each event adds a decaying increment $b\,e^{-\delta(t-s)}$ to the hazard.
+
+\begin{proposition}[Flag is flat, boost decays]\label{prop:flag}
+Under flag alone, $\mathrm{RVR}(\ell)=E[\eta\mid N(w_0)\ge1]/E[\eta]$ for all $\ell\ge1$, a constant that exceeds one whenever $\eta$ is non-degenerate; for gamma frailty with shape $k$ and per-window rate $\Lambda$ it equals $\bigl(1-(k/(k+\Lambda))^{k+1}\bigr)/\bigl(1-(k/(k+\Lambda))^{k}\bigr)$. Under boost with a subcritical branching ratio $b/(1-e^{-\delta})<1$ (in discrete weeks) and stationarity, $\mathrm{RVR}(\ell)$ declines towards its flag level as $\ell\to\infty$. The long-lag plateau therefore identifies the flag component and the short-lag excess identifies boost.
+\end{proposition}
+
+The identification argument has a known weakness: vulnerability that varies over time with positive autocorrelation (a period of financial stress, say) also produces decay. Decay is therefore necessary for boost but not sufficient, and we interpret the short-lag excess as an upper bound on boost.
+
+\begin{proposition}[The value of speed]\label{prop:timing}
+If, after a first victimisation, the hazard is $h(t)=h_0+b\,e^{-\delta t}$ and a warning delivered at delay $t_0$ cuts the hazard by a fraction $e$ for $w$ weeks, the expected number of events averted is $V(t_0)=e\bigl[h_0 w+(b/\delta)e^{-\delta t_0}(1-e^{-\delta w})\bigr]$, which is strictly decreasing in $t_0$; half the boost-related value is lost after $\ln 2/\delta$ weeks.
+\end{proposition}
+
+\Cref{fig:repeat}a verifies \cref{prop:flag} by simulation with 60{,}000 people over four years. Under flag alone, the ratio is flat at \rvrFlag{} against a theoretical value of \rvrFlagTheory; under boost alone, it falls from \rvrBoostFirst{} at the first lag to \rvrBoostLast; with both, it decays to the flag level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig10_repeat.pdf}
+\caption{Repeat-victimisation ratio by time since the reference window. (a) Simulation of \cref{prop:flag} (8-week windows; dotted line: theoretical flag level). (b) The Thai microsimulation of \cref{sec:microsim} (4-week windows; dotted line: estimated long-lag plateau, the flag component). \simtag.}
+\label{fig:repeat}
+\end{figure}
+
+%=====================================================================
+\section{Evidence from complaint data}\label{sec:empirics}
+
+\subsection{Data}
+\textbf{Australia.} The Australian Competition and Consumer Commission publishes Scamwatch report data at the level of cells defined by month, state, contact channel, age group, gender and scam category, with the number of reports and the total reported loss in each cell \citep{accc_scamwatch}. Our copy covers January 2020 to May 2025 (\nMonths{} months; June 2023 is missing), with \nRows{} cells, \nReports{} reports and A\$\lossAUDbn{} billion in reported losses. Age is known for \knownAgeShare\% of reports. We verified our copy against an independent copy for 2024: in the six states that both contain, the report totals match exactly.
+
+\textbf{United States.} The Federal Trade Commission's Consumer Sentinel Network Data Books report fraud reports, the share reporting a loss and the median loss by age group \citep{ftc_databook}. We use the editions for 2020--2024 and re-read every figure from the official CSV files.
+
+Both datasets record \emph{reports}, not prevalence. Victims who lose money are more likely to report than people who merely receive an approach, and reporting propensities differ by age, which is why every quantity below is described as a property of reports.
+
+\subsection{Who reports a loss, and how much}
+A Scamwatch cell with a positive loss contains between one and $n$ reports that involved a loss, which gives sharp bounds on the share of reports with a loss. The bounds are wide (for ages 65+, \auLbOld\% to \auUbOld\%), but \nOneShare\% of cells contain a single report, for which the share is known exactly. We use these single-report cells for point estimates and the bounds for robustness.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig06_freq_sev.pdf}
+\caption{Frequency--severity inversion in two countries. (a) Share of reports involving a loss, by age. Australia: exact shares in single-report cells; United States: FTC data books, one line per year. (b) Loss per loss-report relative to the youngest group (Australia: mean; United States: median). Real data.}
+\label{fig:freqsev}
+\end{figure}
+
+\Cref{fig:freqsev} shows the central descriptive fact of the paper. In both countries, older adults' reports involve a loss \emph{less} often: in Australia the share falls monotonically from \auShareYoung\% (18--24) to \auShareOld\% (65+), and in every US year it falls from about half of reports among the youngest to about a fifth among the oldest (\usShareYoung\% to \usShareOld\% in 2024). Yet when older adults lose, they lose more: the US median loss rises from \$\usMedYoung{} to \$\usMedOld{} in 2024, and the Australian mean loss per loss-report is \auSevRatio{} times higher at 65+ than at 18--24. The rank correlation between age and the loss share is $-1$ in Australia, and the inversion holds in each of the five US years.
+
+\Cref{fig:decomp} decomposes the Australian loss per adult into three factors: reports per adult (exposure combined with the propensity to report), the share of reports with a loss, and the loss per loss-report. Loss per adult per year is \auLossPcRatio{} times higher at 65+ than at 18--24. Older adults report more and lose more per event, while their lower conversion partly offsets both. In the language of \cref{sec:theory}, the data show that older adults comply \emph{less} often per reported approach, which is the opposite of the stereotype of the gullible older victim, but cannot say whether this reflects greater discernment or greater caution.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/fig07_decomp.pdf}
+\caption{Decomposition of reported loss per adult by age, Australia 2020--2025: log deviations from the all-age mean of reports per adult, the share of reports with a loss and the loss per loss-report; diamonds show their sum. Population denominators: UN World Population Prospects 2024. Real data.}
+\label{fig:decomp}
+\end{figure}
+
+\Cref{fig:channel} shows that the channel mix also changes with age. Older Australians' reports come disproportionately by e-mail and phone, while losses per report are highest for scams arriving through social media, websites and apps, where they also rise steeply with age. Channel and age effects are therefore entangled, which matters for any evaluation that uses channels as comparison groups.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig05_channel_age.pdf}
+\caption{Australian Scamwatch reports, 2020--2025, by contact channel and age. (a) Channel mix within each age group (\% of the group's reports). (b) Reported loss per report (A\$). Real data.}
+\label{fig:channel}
+\end{figure}
+
+\subsection{A channel-level event study, and why it fails}
+Australia extended industry obligations to identify and block scam calls to SMS in July 2022 (registration on 12 July 2022 according to secondary sources; the official register was not reachable)\tv. We estimate a Poisson pseudo-maximum-likelihood event study \citep{santos2006,wooldridge2023} on the monthly panel of channel $\times$ age cells (\esUnits{} units, \esObs{} observations), comparing text-message reports with reports through e-mail, social media, websites and apps, with channel $\times$ age fixed effects and age $\times$ month fixed effects, and standard errors clustered by unit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig08_event.pdf}
+\caption{Event study of text-message scam reports (a) and reported losses (b) relative to online channels around July 2022, PPML with channel $\times$ age and age $\times$ month fixed effects; 95\% confidence intervals clustered by channel $\times$ age; grey area: pre-period. The pre-trend tests (in the panel titles) reject; we do not interpret the post-period coefficients causally. Real data.}
+\label{fig:event}
+\end{figure}
+
+\Cref{fig:event} shows the result. Pre-period coefficients are large and jointly significant ($p<0.001$ for both outcomes), driven by a surge of text-message reports in the second half of 2021, which coincides with the FluBot SMS malware campaign that, according to Scamwatch, reached Australians from August 2021. The pooled difference-in-differences estimate for reports is \didRep{} (s.e.\ \didRepSe) without unit trends and \didTrRep{} (s.e.\ \didTrRepSe) with them; placebo estimates that treat each online channel in turn as ``treated'' range from \placeboMin{} to \placeboMax. Channel-level complaint series are dominated by campaign waves that are specific to one channel, which is exactly the variation a channel-based design needs to be absent. We conclude that these data cannot credibly evaluate the SMS measure, and that evaluations of warnings, which act on the decision rather than on a channel, need designed variation.
+
+%=====================================================================
+\section{A calibrated microsimulation for Thailand}\label{sec:microsim}
+
+\subsection{Structure}
+We simulate 150{,}000 Thai adults whose age and sex follow the UN's 2023 estimates for Thailand \citep{wpp2024}. Each person has discernment $d_i$, criterion $c_i$, a weekly rate $\lambda_i$ of scam approaches that reach the decision stage, a loss $L_i$ if a transfer is completed, and covariates (education, digital literacy, financial literacy, cognitive reflection, trust, loneliness, urban residence) that enter the experimental design of \cref{sec:experiment}. Approaches arrive as a Poisson process; the person complies with probability $m(c_i,d_i)$, and compliance becomes a loss with probability $q$. After a victimisation the person learns ($d$ and $c$ rise) and is targeted again (the boost of \cref{sec:repeat}). Genuine actionable messages arrive at rate $\nu$ and are worth $B$ each.
+
+\subsection{Calibration}
+The age \emph{gradients} of susceptibility and severity come from the Australian data: the share of reports with a loss and the loss per loss-report, for six age groups. Transporting them to Thailand is the model's strongest assumption. The exposure gradient also starts from Australian reports per adult but is scaled by the Thai internet-use rate of each age group \citep{nso2024}, which assumes near-universal use at all ages in Australia; this lowers the relative exposure of Thais aged 55 and over (\cref{fig:thai}a). The mean loss per event is set to Thai police damage per complaint in 2025, \thMeanLoss{} THB \citep{police2025}. Annual incidence is set to 0.04 loss events per adult, inside a bracket from police complaints per adult (\thPoliceRate\%, a lower bound if not every victim complains) to the survey share of adults who lost money or information (\thGasaLost\%). The remaining levels are assumptions with ranges (\cref{tab:assumptions}). The share of reports with a loss $s_a$ maps into decision-stage susceptibility $m_a=s_a/[q(r(1-s_a)+s_a)]$, where $r$ is the ratio of reporting propensities of victims and non-victims; exposure follows from reports per adult given $m_a$. Within each age group, $d_i$ and $c_i$ vary with the covariates, and a one-dimensional root-finding step per age group sets the location of $(d,c)$ so that simulated susceptibility matches its target exactly.
+
+\textbf{The identification gap.} Complaint data identify $m_a=\Phi(-c_a-d_a/2)$ but not how it splits between $c_a$ and $d_a$. We therefore build three scenarios that fit the data equally well: in S1 the age gradient runs through discernment, in S2 through the criterion, and in S3 half through each. \Cref{fig:calibration}a--c shows that all 18 targeted moments (three per age group) are reproduced in all three scenarios (maximum absolute error \calibErr{} percentage points in the loss share, from simulation noise). \Cref{fig:calibration}d shows what the data cannot tell apart: the scenarios agree on how often each age group acts on scams, but disagree on how often it acts on genuine messages, which is exactly what the experiment of \cref{sec:experiment} measures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig09_calibration.pdf}
+\caption{Calibration by age group. Grey bars: targets from Scamwatch; markers: simulated values in the three scenarios. (a) Share of reports involving a loss. (b) Reports per adult relative to the all-age mean, with the exposure target scaled by Thai internet use. (c) Loss per loss-report relative to the all-age mean. (d) Implied action rates: all scenarios match the scam-action rate (dashed), but they imply different action rates on genuine messages. Targets real; model output \simtag.}
+\label{fig:calibration}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Key inputs of the microsimulation (central value and range used in the sensitivity analysis). The incidence range and the central mean loss come from Thai data (\cref{sec:background}); the other inputs are assumptions.}
+\label{tab:assumptions}
+\begin{tabular}{@{}l r r l@{}}
+\toprule
+Parameter & Central & Range & Meaning\\
+\midrule
+Incidence & 0.04 & 0.0065--0.10 & loss events per adult per year; range from Thai data\\
+Mean loss & 66{,}239 & 30{,}000--100{,}000 & THB per loss event; central from Thai police data\\
+$q$ & 0.35 & 0.20--0.50 & P(loss $\mid$ complied)\\
+$r$ & 8 & 4--16 & reporting ratio, victims vs non-victims\\
+Genuine-action anchor & 0.90 & 0.80--0.95 & P(act $\mid$ genuine), ages 35--44\\
+$B$ & 100 & 30--300 & THB value of acting on a genuine message\\
+$\nu$ & 3 & 1--6 & genuine actionable messages per week\\
+$\Delta_c$ (vigilance) & 0.30 & 0.10--0.50 & criterion shift, half-life 6 weeks, re-sent quarterly\\
+$\Delta_d$ (training) & 0.40 & 0.15--0.70 & discernment gain, half-life 26 weeks, yearly\\
+Transfer friction & 0.30 & 0.10--0.50 & cut in completion $q$; cost 2 THB per genuine transfer\\
+Boost & 0.30 & 0--1 & extra approaches per week after an event, decay 0.15/week\\
+Costs & 5 / 60 / 300 & & THB per warning / training / post-victim contact\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Policies}
+We compare universal vigilance warnings, universal training, transfer-time friction (a bank-side confirmation step that lowers $q$), and rules that give vigilance or training to 20\% of adults chosen by age (the oldest), by risk (the highest expected loss) or by benefit (the highest individual net gain, an infeasible ``oracle'' benchmark that \cref{sec:experiment} approximates with data). \Cref{fig:policy} reports net welfare per adult per year: losses averted, minus the value of genuine messages lost (or plus the value gained), minus delivery costs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig11_policy.pdf}
+\caption{Net welfare of warning policies, THB per adult per year. (a) Each policy under the three scenarios (S1 circle, S2 square, S3 diamond). (b) Components for scenario S3. Central assumptions. \simtag.}
+\label{fig:policy}
+\end{figure}
+
+Three results stand out. First, \emph{universal vigilance is close to break-even on net and makes most adults worse off}: net welfare is \netVSone, \netVStwo{} and \netVSthree{} THB per adult per year in S1--S3. In S3 it averts \avertedVSthree{} THB of losses but costs \facostVSthree{} THB in genuine messages ignored, and \shareVnegSthree\% of adults lose. The net figure is positive only because the gains are concentrated on a minority with large expected losses. Second, \emph{universal training raises welfare in every scenario and by much more} (\netTSone{} to \netTStwo{} THB), because it lowers both errors. Third, \emph{targeting by benefit dominates targeting by age}: with 20\% coverage, the oracle rule yields \netCateSthree{} THB in S3, against \netOldTSthree{} THB for training the oldest and \netOldVSthree{} THB for warning them. Targeting by risk comes close to the oracle (\netRiskTSthree{} THB for training the highest-risk fifth), because in the model risk and benefit are strongly correlated (rank correlation \rhoRiskTSthree), so the monotonicity condition of \cref{prop:target} holds approximately. Transfer-time friction yields \netJ{} THB in every scenario, because it acts after the decision; with Thai loss sizes it is the best single universal instrument after training.
+
+\textbf{What the Thai data changed.} Without the Thai inputs, that is with Australian exposure gradients and a mean loss of 30{,}000 THB, universal vigilance lowered welfare in every scenario (\auNetVmin{} to \auNetVmax{} THB in S1--S3), while training remained positive (\auNetTSthree{} THB in S3). The sign of the vigilance result therefore depends on the loss size, as \cref{prop:vig} predicts: larger losses move the optimal criterion up and leave fewer people over-vigilant. The ranking of training above vigilance does not change.
+
+\subsection{Validation against Thai data}
+\Cref{fig:thai}b compares the model with Thai statistics that were not used to fit it. The model puts \valThirtyModel\% of victimisations among people aged 31--40, close to their population share (\valThirtyPop\%) but below the police share of complaints (\thShareThirty\%); the Australian severity and susceptibility gradients may not capture the concentration of Thai losses in early working ages, or that age group may complain more often. With central incidence, police complaints imply that about \valReportRate\% of loss events reach the police, in line with the low reporting found in the survey. The largest gap is repeat victimisation: the model's share of victims scammed more than once within three years is \repShare\% (\repShareHigh\% with the strongest boost and frailty we consider), far below the survey's \thGasaRepeat\%. The survey's base is small and its time window is unclear, so the gap may partly reflect lifetime recall; but if it is real, boost is much stronger than our central value and rapid post-victim contact is worth more than we estimate (\cref{sec:repeat}). We treat this as the main open empirical question for the model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig17_thai.pdf}
+\caption{(a) Exposure gradient: Australian reports per adult (dashed) and the Thai adjustment by internet use (solid; bars: Thai internet use by age, NSO 2024 Q3). (b) Model against Thai data not used in fitting: share of victims aged 31--40 (police, 2025), share of victims scammed more than once (survey) and share of adults losing money in a year (survey; open circle: police complaints per adult). Thai data real (partly secondary); model output \simtag.}
+\label{fig:thai}
+\end{figure}
+
+\subsection{Repeat victimisation}
+Over three simulated years, \victimShare\% of adults are victimised at least once and \repShare\% of victims more than once; victims with repeat events account for \repEvShare\% of all events. Switching the boost off lowers the repeat share to \repShareNB\%. As noted above, these figures are well below the Thai survey's. \Cref{fig:repeat}b shows that the simulated repeat ratio decays from \rvrMicroFirst{} to a plateau of about \rvrMicroFlag, as \cref{prop:flag} predicts. Rapid post-victim contact (training and a warning in the week after an event) lowers total events by \rapidCut\% and the repeat share to \rapidRepShare\%, averting \rapidAverted{} THB of losses per adult per year at a cost of \rapidCost{} THB (\rapidAvertedHigh{} THB under the high-repeat scenario), the highest return per baht of any policy we model, because it concentrates on a small group at its moment of highest risk (\cref{prop:timing}).
+
+\subsection{Sensitivity}\label{sec:sensitivity}
+We vary twelve inputs jointly over the ranges in \cref{tab:assumptions}, including a weight $\omega\in[0,1]$ that moves continuously between S1 and S2, and compute Sobol indices from \nSobol{} model evaluations \citep{saltelli2010}. \Cref{fig:sensitivity}a shows that the sign of universal vigilance is governed mainly by the value $B$ of a genuine message (total-order index \sobolBV) and their number $\nu$ (\sobolNuV), followed by incidence (\sobolIncV). Universal vigilance has positive net welfare in \sharePosV\% of draws; universal training in \sharePosT\% and transfer friction in \sharePosJ\%. \Cref{fig:sensitivity}b shows the break-even: universal vigilance pays only if a wrongly ignored genuine message is worth less than about \breakevenB{} THB (\breakevenBStwo{} THB in S2, \breakevenBSone{} THB in S1). Measuring $B$, for example by asking how costly it is to miss a parcel, a bill or a bank alert, is therefore a first-order priority for evaluating warning campaigns.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig12_sensitivity.pdf}
+\caption{(a) Sobol total-order indices for the net welfare of universal vigilance and universal training (12 inputs varied jointly). (b) Net welfare of universal vigilance as a function of $B$ for three decompositions; dotted line: break-even for $\omega=0.5$; dashed line: central $B$. \simtag.}
+\label{fig:sensitivity}
+\end{figure}
+
+%=====================================================================
+\section{A pre-registered experiment for Thailand}\label{sec:experiment}
+
+\subsection{Design}
+The simulation's main results depend on quantities that complaint data cannot reveal: how warnings move $c$ and $d$, and how often people act on genuine messages. The experiment is designed to measure both (\cref{tab:design}). Respondents judge realistic phone screenshots of messages, half scams and half genuine, before and after a treatment screen. The stimuli use fictitious brands and the reserved \texttt{.example} domain, so no link can be acted on \citep{rfc2606}. \Cref{fig:stimuli} shows four of the 40 messages; the full bank, treatment texts, questionnaire, randomisation protocol and ethics protocol are in the replication package, and the pre-analysis plan in \cref{app:pap}.
+
+\begin{table}[t]
+\centering\small
+\caption{Experimental design.}
+\label{tab:design}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Sample & 4{,}000 Thai adults who use a smartphone for messages weekly; online panel, telephone-assisted for 60+, who are oversampled by 1.5 with design weights\\
+Arms & $2\times2$ factorial: vigilance warning (V) $\times$ discernment training (T); control sees a length-matched placebo text\\
+Randomisation & Permuted blocks of 4 within 12 strata (age group $\times$ urban); decision-time prompt randomised within person on half of transfer requests\\
+Task & 8 baseline messages (4 scam / 4 genuine), treatment screen, 16 test messages (8/8); 16 new messages at 4 weeks; victimisation survey at 3 months\\
+Primary outcomes & Action rate on scams; action rate on genuine messages; criterion effect $\Delta c$ and discernment effect $\Delta d$ from a message-level probit\\
+Inference & ANCOVA with stratum fixed effects; probit with person-clustered errors; Romano--Wolf adjustment over 8 primary tests \citep{romano2005}\\
+Heterogeneity & Causal forest with cross-fitting; BLP, GATES, RATE; depth-2 policy tree vs simple rules\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig16_stimuli.pdf}
+\caption{Four of the 40 Thai stimulus messages, rendered as phone screens (fictitious brands; inactive \texttt{.example} links). English translations and design cues for all messages are in the stimulus file.}
+\label{fig:stimuli}
+\end{figure}
+
+\subsection{What the dry run taught us: separating $c$ from $d$}
+We simulated the experiment from the calibrated population (scenario S3), with true effects $\Delta_c\approx\pmTrueC$ for V and $\Delta_d\approx\pmTrueD$ for T, heterogeneous by trust, digital literacy, age and cognitive reflection, and ran the full pre-specified analysis. The natural estimator, ANCOVA on each person's Hautus-corrected $d'$ \citep{hautus1995,stanislaw1999}, has a serious flaw at realistic trial counts: V, which by construction moves only $c$, appears to lower $d'$, and the test rejects in \pmHautusV\% of 40 replications (\cref{fig:power}b). With 8 trials per type and action rates near zero for scams, the correction for extreme proportions makes measured $d'$ depend on $c$.
+
+A message-level probit with message fixed effects, $\Pr(\text{act}_{ij})=\Phi(\alpha_j+b_V V_i+b_T T_i+g_V V_i s_j+g_T T_i s_j+\ldots)$, where $s_j=\pm1$ marks genuine and scam messages, recovers both effects ($\Delta c=-b$, $\Delta d=2g$). Across replications it estimates $\Delta c=\pmDcV$ for V and $\Delta d=\pmDdT$ for T, close to the truth, and its false-rejection rates for the null effects are \pmProbitV\% and \pmProbitTc\%. We pre-register it as the primary estimator.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig13_power.pdf}
+\caption{(a) Minimum detectable effects (80\% power, 5\% two-sided) for the effect of V on action rates, by sample size; 150 replications per size. (b) Rejection rates in 40 replications at $N=4{,}000$ for four effects, two of which are truly zero: person-level $d'$ falsely detects an effect of V on discernment, while the message-level probit is close to nominal size. \simtag.}
+\label{fig:power}
+\end{figure}
+
+\subsection{Power and the dry-run results}
+At $N=4{,}000$, the minimum detectable effects on action rates are \mdeScam{} percentage points for scams and \mdeLegit{} for genuine messages (\cref{fig:power}a). In the pre-specified dry-run realisation (seed fixed in advance), V changes the scam-action rate by \drScamV{} percentage points but also the genuine-action rate by \drLegitV{} points, whereas T changes the scam-action rate by \drScamT{} points and \emph{raises} the genuine-action rate by \drLegitT{} points. The probit attributes V's effect to the criterion ($\Delta c=\drDcV$, s.e.\ \drDcVse; $\Delta d=\drDdV$, s.e.\ \drDdVse) and T's to discernment ($\Delta d=\drDdT$, s.e.\ \drDdTse; $\Delta c=\drDcT$, s.e.\ \drDcTse). In a Romano--Wolf family computed on the four person-level outcomes, every test rejects except T's effect on the person-level criterion; this family includes V's apparent effect on person-level $d'$ (\drHautusV), which is the artefact described above and is why the pre-registered family uses the probit. Balance is good (largest standardised difference \drBal), attrition at four weeks is \drAttr\%, and Lee bounds on T's effect on follow-up $d'$ are [\drLeeLo, \drLeeHi] against a test-block effect of \drTestT. The decision-time prompt changes the rate of acting on scam transfer requests by \drJitScam{} points but on genuine ones by \drJitLegit{} points, a reminder that friction at the decision stage is itself a vigilance instrument. These numbers illustrate the analysis; they are not findings.
+
+\subsection{Heterogeneity and targeting}
+\Cref{fig:hte} reports the heterogeneity pipeline. In the dry run the forest's out-of-fold estimates correlate \drCorr{} with the true individual effects, but the BLP heterogeneity test does not reject ($\hat\beta_2=\drBetaTwo$, s.e.\ \drBetaTwoSe), an instance of the 15\% of replications in which it fails at this design. Across \mcReps{} replications per design, the test rejects in \mcRejA\% of runs at $N=4{,}000$ with 16 test messages, \mcRejC\% at $N=8{,}000$ and \mcRejD\% at $N=8{,}000$ with 32 messages. For targeting, panel (c) is the most practical result. A depth-2 policy tree learned from the data does not beat a simple pre-specified rule, ``train those with below-median digital literacy'', at 16 messages (\mcTreeA{} vs \mcLowDigA{} in measured-$d'$ units, against an oracle of \mcOracleA), and an age-60+ rule is worthless (\mcAgeA). Doubling the number of messages per person raises the value of every rule more than doubling the sample does, because it reduces measurement noise in the outcome. We therefore recommend extending the test block to 32 messages if survey length allows.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig14_hte.pdf}
+\caption{Heterogeneity in the effect of training on discernment. (a) Dry run: true effects on latent $d$ against out-of-fold causal-forest estimates. (b) Targeting operator characteristic: gain over the average effect when treating the top share ranked by the forest; dashed: oracle ranking, scaled to measured units. (c) Mean policy value of five rules across 20 replications per design. \simtag.}
+\label{fig:hte}
+\end{figure}
+
+%=====================================================================
+\section{Who should be warned, and how?}\label{sec:targeting}
+
+Putting the pieces together gives five lessons, ordered by how much they depend on assumptions.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Evaluate warnings by discernment, not compliance.} This follows from \cref{prop:vig,prop:disc} alone. Any evaluation that reports only how many scams people avoid should also report how many genuine messages they ignore.
+\item \textbf{Older adults are not the most compliant reporters.} In two countries' complaint data, older adults' reports involve a loss less often, but their losses are larger. Messages that tell older people to be ``more careful'' may target the wrong margin; protecting high-value transfers may matter more.
+\item \textbf{Prefer instruments that do not rely on suspicion.} Training that teaches cues, and friction at the moment of a large transfer, improve welfare across the whole range of our sensitivity analysis. Blanket vigilance campaigns are close to break-even on net and make most people worse off; they improve welfare only if genuine messages are cheap to ignore.
+\item \textbf{Move fast after a first loss.} If boost is real, the days after a victimisation are the period of highest risk; rapid contact is cheap because victims are few.
+\item \textbf{Target simply, and measure better before targeting cleverly.} At feasible sample sizes, a pre-specified rule based on digital literacy performs as well as a learned tree, and age is a poor targeting variable.
+\end{enumerate}
+
+%=====================================================================
+\section{Implications for Thai institutions}\label{sec:policy}
+
+\Cref{tab:agency} maps the lessons to institutions. The proposals are deliberately modest in cost: most reuse channels that already exist.
+
+\begin{table}[!htb]
+\centering\small
+\caption{From lessons to institutions (proposals for discussion).}
+\label{tab:agency}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Institution & Proposal\\
+\midrule
+Bank of Thailand & Require that warning campaigns and in-app prompts by supervised banks be evaluated on both scam and genuine-message outcomes; set a common measurement standard; pilot the experiment of \cref{sec:experiment} with banks' customer panels\\
+Commercial banks & Contact customers within days of a reported loss, with cue-based guidance and warnings about recovery scams; target friction at high-value, first-time payees rather than at all transfers\\
+AOC 1441 and police & Record repeat reports and approaches after a first loss, so that boost can be measured directly; share anonymised timing data for research\\
+Telecom regulator and operators & Continue exposure-side blocking, which does not tax genuine messages; publish channel-level data with campaign identifiers so that channel-specific measures can be evaluated\\
+Agencies for older persons & Emphasise transfer verification and cue-based training rather than generic suspicion\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Limitations}\label{sec:limits}
+\textbf{No Thai microdata.} The Thai results rest on a model whose susceptibility and severity gradients are Australian; Thai data enter only through the mean loss, the exposure adjustment and the incidence range, and several Thai figures are secondary. The model fails to reproduce the repeat victimisation reported in the one Thai survey available to us. The ordering of policies is robust across our scenarios for training and friction, but not for vigilance, whose sign depends on unmeasured parameters and changed when Thai loss data were introduced. \textbf{Complaint data are selected.} Reports over-represent victims and people who know where to report; we use bounds and single-report cells, but reporting may itself vary with age. \textbf{Laboratory judgements are not field behaviour.} Stated intentions to act on screenshots will differ from behaviour under real time pressure, which is why the design includes a three-month victimisation survey. \textbf{Boost and time-varying vulnerability} cannot be fully separated by the time course of repeat risk (\cref{sec:repeat}). \textbf{Policy facts and citations} were compiled without access to official sources or bibliographic databases and are marked for verification. \textbf{Thai statistics} from news reports quoting officials (police totals, AOC 1441) and a private survey (repeat victimisation) should be replaced by official releases when available.
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+Scam warnings are cheap, popular and rarely evaluated on the margin that matters for welfare. A signal-detection view separates what a warning does to people's judgement from what it does to their suspicion, and shows that only the first is unambiguously good. Complaint data from two countries show that the people who lose most are not the people who comply most often, and that channel-level data cannot credibly evaluate channel-level measures. A calibrated simulation for Thailand shows that the same data are consistent with very different stories about why people fall for scams, and that those stories rank policies differently. The experiment designed here measures what the data cannot, and its dry run has already improved how the measurement should be done. We hope that it will be run.
+
+\section*{Data, code and AI-assistance statement}
+All code, processed data, figures, the stimulus bank and the pre-analysis plan are in the replication package (\texttt{who-falls-again}); \texttt{make all} rebuilds every number and figure from the raw files, whose SHA256 hashes are listed in \texttt{data/manifest.csv}. Every number in the text is generated from result files through a macro table (\texttt{paper/numbers.tex}) that records whether it is real, simulated, hypothetical or an assumption. The Thai SMS corpus used for \cref{fig:lures} has no licence and is used only for aggregate statistics; no message text is redistributed. The research design, code and text were developed with the assistance of an AI system (Claude, Anthropic) under the author's direction; the author is responsible for all content. References were compiled without database access and must be verified.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{appendix.tex}
+
+\end{document}

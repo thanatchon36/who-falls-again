@@ -1,12 +1,32 @@
-# Who Falls, and Who Falls Again?
-### Vigilance, Discernment and the Targeting of Scam Warnings
+<p align="center"><a href="paper/paper.pdf"><img src="paper/figures/fig04_welfare_map.png" alt="Welfare map: vigilance versus discernment" width="100%"></a></p>
 
-**Author:** Thanatchon Chongmankhong · **Preprint (arXiv format):** [`paper/paper.pdf`](paper/paper.pdf)
+<p align="center">
+<a href="requirements.txt"><img src="https://img.shields.io/badge/python-3-f5a623?style=flat-square&labelColor=0b1020" alt="Python 3"></a>
+<a href="paper/paper.pdf"><img src="https://img.shields.io/badge/paper-PDF-f5a623?style=flat-square&labelColor=0b1020" alt="Paper PDF"></a>
+<a href="pap/PAP.md"><img src="https://img.shields.io/badge/pre--analysis%20plan-PAP-f5a623?style=flat-square&labelColor=0b1020" alt="Pre-analysis plan"></a>
+<a href="results/numbers_ledger.csv"><img src="https://img.shields.io/badge/data-real%20%2B%20simulated-b0560f?style=flat-square&labelColor=0b1020" alt="Data: real + simulated"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC%20BY%204.0-ffe8a3?style=flat-square&labelColor=0b1020" alt="License MIT / CC BY 4.0"></a>
+</p>
 
-Scam warnings are usually judged by whether people fall for fewer scams. This project shows, in a
-signal-detection model, that a warning can do this by raising *suspicion of everything* (vigilance)
-or by improving the ability to *tell scams from genuine messages* (discernment), and that only the
-second is unambiguously welfare-improving. It combines:
+<p align="center">
+📄 <b><a href="paper/paper.pdf">Download the PDF</a></b> ·
+📋 <b><a href="pap/PAP.md">Pre-analysis plan</a></b> ·
+🧪 <b><a href="fieldkit/">Field kit</a></b> ·
+🗂️ <b><a href="data/raw/thai_sources/sources.csv">Thai sources</a></b> ·
+🧾 <b><a href="results/numbers_ledger.csv">Numbers ledger</a></b>
+</p>
+
+**Who Falls, and Who Falls Again? Vigilance, Discernment and the Targeting of Scam Warnings.** Scam warnings
+are usually judged by whether people fall for fewer scams. This project shows, in a signal-detection model, that
+a warning can do this by raising *suspicion of everything* (vigilance) or by improving the ability to *tell scams
+from genuine messages* (discernment), and that only the second is unambiguously welfare-improving.
+
+![frequency-severity inversion](paper/figures/fig06_freq_sev.png)
+
+> **Data notice.** No individual-level data were collected from Thai respondents. Thai aggregates (police,
+> AOC 1441, NSO, a GASA survey, PIER DP 245) are in `data/raw/thai_sources/sources.csv`, one row per number with
+> URL and access date. Every number in the paper comes from `paper/numbers.tex`, generated from `results/`, and is
+> tagged real / simulated / hypothetical / assumption in `results/numbers_ledger.csv`.
 
 | Part | Status of the evidence |
 |---|---|
@@ -15,11 +35,31 @@ second is unambiguously welfare-improving. It combines:
 | Microsimulation of Thai adults: Australian age gradients + Thai police losses, NSO internet use, Thai incidence range; validated against Thai data | **simulated** (partly calibrated to Thai data) |
 | Pre-registered 2x2 experiment for Thailand, Thai stimulus bank, dry run | **design + simulated dry run** |
 
-No individual-level data were collected from Thai respondents; Thai aggregates (police, AOC 1441, NSO, a GASA survey, PIER DP 245) are in `data/raw/thai_sources/sources.csv`, one row per number with URL and access date. Every number in the paper comes from
-`paper/numbers.tex`, generated from `results/`, and is tagged real / simulated / hypothetical / assumption
-in `results/numbers_ledger.csv`.
+## Install and quickstart
+
+```bash
+pip install -r requirements.txt
+make all      # data -> theory -> empirics -> microsim -> sensitivity -> design -> figures -> numbers -> paper
+make test     # 13 unit tests
+```
+
+Requires a TeX distribution with `pdflatex`, `latexmk`, `xelatex` and the TLWG Loma font (Thai stimuli).
+Full rebuild: about 45 minutes on one CPU core.
+
+| Target | Purpose |
+|---|---|
+| `data` | Build the Scamwatch panel, FTC tables, WPP population and Thai SMS summaries → `data/processed/` |
+| `theory` | Signal-detection propositions, checked numerically |
+| `empirics` | Age profiles, frequency-severity inversion, SMS-rule event study |
+| `microsim` | Thai-calibrated microsimulation of warning policies |
+| `sensitivity` | Global sensitivity analysis of the welfare results |
+| `design` | Experiment power, heterogeneous effects and probit Monte Carlo |
+| `figures` | All figures and the Thai stimulus sheet → `paper/figures/` |
+| `numbers` | `paper/numbers.tex` and the numbers ledger from `results/` |
+| `paper` | Build `paper/paper.pdf` with latexmk |
 
 ## Key results
+
 * **Frequency-severity inversion (real data):** older adults' scam reports involve a loss *less* often
   (Australia 30.8% at 18-24 vs 18.9% at 65+; US 2024 51% vs 21%) but larger losses when they do.
 * **Event study of SMS rules fails its pre-trend test** (reported as a negative result).
@@ -32,16 +72,20 @@ in `results/numbers_ledger.csv`.
 * **Measurement lesson:** person-level d' falsely detects a discernment effect of a pure criterion
   shift in 77.5% of simulated experiments; a message-level probit is correctly sized (7.5%).
 
-## Reproduce
-```bash
-pip install -r requirements.txt
-make all      # data -> theory -> empirics -> microsim -> sensitivity -> design -> figures -> numbers -> paper
-make test     # 13 unit tests
-```
-Requires a TeX distribution with `pdflatex`, `latexmk`, `xelatex` and the TLWG Loma font (Thai stimuli).
-Full rebuild: about 45 minutes on one CPU core.
+## Research: *Who Falls, and Who Falls Again? Vigilance, Discernment and the Targeting of Scam Warnings*
 
-## Layout
+The working paper by Thanatchon Chongmankhong is in [`paper/`](paper/): a PDF in [`paper/paper.pdf`](paper/paper.pdf)
+and its source in [`paper/paper.tex`](paper/paper.tex) and [`paper/appendix.tex`](paper/appendix.tex) (arXiv layout,
+[`paper/arxiv.sty`](paper/arxiv.sty)). Every in-text number is generated from `results/`, so `make all` regenerates them all.
+
+- Figures: [`paper/figures/`](paper/figures/) (with `figure_audit.json`) · References: [`paper/refs.bib`](paper/refs.bib)
+- Pre-analysis plan: [`pap/PAP.md`](pap/PAP.md)
+- Field kit: [`fieldkit/`](fieldkit/), with 40 Thai/English stimulus messages, treatments, questionnaire, randomisation and ethics
+
+<p align="center"><img src="paper/figures/fig11_policy.png" alt="Policy comparison: vigilance versus discernment" width="640"></p>
+
+## Repository layout
+
 ```
 src/scamwarn/   data, sdt (theory), empirics, microsim, sensitivity, experiment, hte, figures, numbers, stimuli
 data/raw/       raw inputs (see data/manifest.csv for SHA256 and licences)
@@ -53,6 +97,7 @@ tests/          pytest suite
 ```
 
 ## Data and licences
+
 * ACCC Scamwatch data: copy from a public repository without a licence file; replace with the official
   ACCC file before redistribution.
 * FTC Consumer Sentinel Data Books: US government work.
@@ -60,9 +105,9 @@ tests/          pytest suite
 * Thai SMS corpus: no licence; **not redistributed** in this package (only aggregate statistics).
 * `arxiv.sty`: MIT (George Kour).
 
-## Caveats
+## Limitations
 References, Thai policy details and Australian policy dates were compiled without database or web access
 and are marked for verification (paper, Appendix E).
 
-## Licence
-Code: MIT. Paper, figures, field kit and PAP: CC BY 4.0.
+## Citation
+See [`CITATION.cff`](CITATION.cff). License: code MIT; paper, figures, field kit and PAP CC BY 4.0.

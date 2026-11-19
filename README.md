@@ -1,4 +1,4 @@
-<p align="center"><a href="paper/paper.pdf"><img src="paper/figures/fig04_welfare_map.png" alt="Welfare map: vigilance versus discernment" width="100%"></a></p>
+<p align="center"><a href="paper/paper.pdf"><img src="docs/assets/banner.png" alt="Who Falls, and Who Falls Again? Welfare map of simulated Thai adults" width="100%"></a></p>
 
 <p align="center">
 <a href="requirements.txt"><img src="https://img.shields.io/badge/python-3-f5a623?style=flat-square&labelColor=0b1020" alt="Python 3"></a>

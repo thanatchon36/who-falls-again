@@ -1,5 +1,5 @@
 PY=PYTHONPATH=src python3
-.PHONY: all data theory empirics microsim sensitivity design figures numbers paper test quick clean
+.PHONY: all data theory empirics microsim sensitivity design figures numbers paper test quick clean web
 all: data theory empirics microsim sensitivity design figures numbers paper
 data:        ; $(PY) -m scamwarn.data
 theory:      ; $(PY) -m scamwarn.sdt
@@ -12,3 +12,4 @@ numbers:     ; $(PY) -m scamwarn.numbers
 paper:       ; cd paper && latexmk -pdf -interaction=nonstopmode paper.tex
 test:        ; PYTHONPATH=src python3 -m pytest -q tests
 clean:       ; cd paper && latexmk -C
+web:         ; python3 scripts/web_paper.py

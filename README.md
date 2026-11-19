@@ -2,18 +2,23 @@
 
 <p align="center">
 <a href="requirements.txt"><img src="https://img.shields.io/badge/python-3-f5a623?style=flat-square&labelColor=0b1020" alt="Python 3"></a>
+<a href="https://thanatchon36.github.io/who-falls-again/paper/"><img src="https://img.shields.io/badge/paper-read%20online-f5a623?style=flat-square&labelColor=0b1020" alt="Paper: read online"></a>
 <a href="paper/paper.pdf"><img src="https://img.shields.io/badge/paper-PDF-f5a623?style=flat-square&labelColor=0b1020" alt="Paper PDF"></a>
 <a href="pap/PAP.md"><img src="https://img.shields.io/badge/pre--analysis%20plan-PAP-f5a623?style=flat-square&labelColor=0b1020" alt="Pre-analysis plan"></a>
 <a href="results/numbers_ledger.csv"><img src="https://img.shields.io/badge/data-real%20%2B%20simulated-b0560f?style=flat-square&labelColor=0b1020" alt="Data: real + simulated"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC%20BY%204.0-ffe8a3?style=flat-square&labelColor=0b1020" alt="License MIT / CC BY 4.0"></a>
+<a href="https://zenodo.org/badge/latestdoi/1463674916"><img src="https://zenodo.org/badge/1463674916.svg" alt="DOI"></a>
+<a href="https://huggingface.co/datasets/thanatchon36/who-falls-again"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-who--falls--again-f5a623?style=flat-square&labelColor=0b1020" alt="Hugging Face dataset"></a>
 </p>
 
 <p align="center">
+📖 <b><a href="https://thanatchon36.github.io/who-falls-again/paper/">Read the paper online</a></b> ·
 📄 <b><a href="paper/paper.pdf">Download the PDF</a></b> ·
 📋 <b><a href="pap/PAP.md">Pre-analysis plan</a></b> ·
 🧪 <b><a href="fieldkit/">Field kit</a></b> ·
 🗂️ <b><a href="data/raw/thai_sources/sources.csv">Thai sources</a></b> ·
-🧾 <b><a href="results/numbers_ledger.csv">Numbers ledger</a></b>
+🧾 <b><a href="results/numbers_ledger.csv">Numbers ledger</a></b> ·
+🤗 <b><a href="https://huggingface.co/datasets/thanatchon36/who-falls-again">Dataset</a></b>
 </p>
 
 **Who Falls, and Who Falls Again? Vigilance, Discernment and the Targeting of Scam Warnings.** Scam warnings
@@ -57,6 +62,7 @@ Full rebuild: about 45 minutes on one CPU core.
 | `figures` | All figures and the Thai stimulus sheet → `paper/figures/` |
 | `numbers` | `paper/numbers.tex` and the numbers ledger from `results/` |
 | `paper` | Build `paper/paper.pdf` with latexmk |
+| `web` | Web reader → `docs/paper/index.html`, served at <https://thanatchon36.github.io/who-falls-again/paper/> (needs pandoc) |
 
 ## Key results
 
@@ -79,6 +85,8 @@ and its source in [`paper/paper.tex`](paper/paper.tex) and [`paper/appendix.tex`
 [`paper/arxiv.sty`](paper/arxiv.sty)). Every in-text number is generated from `results/`, so `make all` regenerates them all.
 
 - Figures: [`paper/figures/`](paper/figures/) (with `figure_audit.json`) · References: [`paper/refs.bib`](paper/refs.bib)
+- Read online: <https://thanatchon36.github.io/who-falls-again/paper/> (built by `make web`)
+- Dataset on Hugging Face: [`thanatchon36/who-falls-again`](https://huggingface.co/datasets/thanatchon36/who-falls-again), with the processed data, all results and the stimulus bank
 - Pre-analysis plan: [`pap/PAP.md`](pap/PAP.md)
 - Field kit: [`fieldkit/`](fieldkit/), with 40 Thai/English stimulus messages, treatments, questionnaire, randomisation and ethics
 
@@ -110,4 +118,4 @@ References, Thai policy details and Australian policy dates were compiled withou
 and are marked for verification (paper, Appendix E).
 
 ## Citation
-See [`CITATION.cff`](CITATION.cff). License: code MIT; paper, figures, field kit and PAP CC BY 4.0.
+See [`CITATION.cff`](CITATION.cff); each release is archived on Zenodo (DOI badge above). License: code MIT; paper, figures, field kit and PAP CC BY 4.0.

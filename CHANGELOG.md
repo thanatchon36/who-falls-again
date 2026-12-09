@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (9 December 2026)
+* Paper dated December 2026; PDF rebuilt (content unchanged).
+* Web reader at https://thanatchon36.github.io/who-falls-again/paper/ (`make web`), dark README banner
+  (`scripts/banner.py`), Hugging Face dataset and Zenodo DOI.
+
 ## 1.1.0 (16 November 2026): Thai data
 * Added `data/raw/thai_sources/` (sources.csv, policy_facts.csv, PIER DP 245 summary) collected with
   URLs and access dates; raw news pages and PDFs are not redistributed.

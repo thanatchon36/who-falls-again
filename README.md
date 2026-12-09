@@ -7,7 +7,7 @@
 <a href="pap/PAP.md"><img src="https://img.shields.io/badge/pre--analysis%20plan-PAP-f5a623?style=flat-square&labelColor=0b1020" alt="Pre-analysis plan"></a>
 <a href="results/numbers_ledger.csv"><img src="https://img.shields.io/badge/data-real%20%2B%20simulated-b0560f?style=flat-square&labelColor=0b1020" alt="Data: real + simulated"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC%20BY%204.0-ffe8a3?style=flat-square&labelColor=0b1020" alt="License MIT / CC BY 4.0"></a>
-<a href="https://zenodo.org/badge/latestdoi/1463674916"><img src="https://zenodo.org/badge/1463674916.svg" alt="DOI"></a>
+<a href="https://doi.org/10.5281/zenodo.25012585"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25012585.svg" alt="DOI"></a>
 <a href="https://huggingface.co/datasets/thanatchon36/who-falls-again"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-who--falls--again-f5a623?style=flat-square&labelColor=0b1020" alt="Hugging Face dataset"></a>
 </p>
 
